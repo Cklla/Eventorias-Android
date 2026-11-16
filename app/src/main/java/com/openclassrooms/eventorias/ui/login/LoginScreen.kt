@@ -30,27 +30,33 @@ fun LoginRoute(
     viewModel: LoginViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    LoginScreen(uiState = uiState, modifier = modifier)
+    LoginScreen(
+        uiState = uiState,
+        onSignInCompleted = viewModel::onSignInCompleted,
+        modifier = modifier
+    )
 }
 
 @Composable
 fun LoginScreen(
     uiState: LoginUiState,
+    onSignInCompleted: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     when (uiState) {
         LoginUiState.Loading -> LoadingScreen(modifier)
-        LoginUiState.SignedOut -> SignInFlow(modifier)
+        LoginUiState.SignedOut -> SignInFlow(onSignInCompleted, modifier)
         LoginUiState.SignedIn -> SignedInPlaceholder(modifier)
     }
 }
 
-/**
- * Parcours de connexion géré par FirebaseUI, dont seul le choix de la méthode
- * est remplacé par [LoginMethodPicker].
- */
+// Parcours de connexion géré par FirebaseUI : seul le choix de la méthode
+// est remplacé par LoginMethodPicker.
 @Composable
-private fun SignInFlow(modifier: Modifier = Modifier) {
+private fun SignInFlow(
+    onSignInCompleted: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
     val authTheme = AuthUITheme.fromMaterialTheme()
     val configuration = remember(context, authTheme) {
@@ -76,7 +82,7 @@ private fun SignInFlow(modifier: Modifier = Modifier) {
 
     FirebaseAuthScreen(
         configuration = configuration,
-        onSignInSuccess = { },
+        onSignInSuccess = { onSignInCompleted() },
         onSignInFailure = { exception -> Log.w(TAG, "Sign-in failed", exception) },
         onSignInCancelled = { },
         modifier = modifier,
