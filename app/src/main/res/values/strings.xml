@@ -4,4 +4,7 @@
     <!-- Écran de connexion -->
     <string name="login_sign_in_google">Sign in with Google</string>
     <string name="login_sign_in_email">Sign in with email</string>
+
+    <!-- États communs -->
+    <string name="loading_description">Loading</string>
 </resources>

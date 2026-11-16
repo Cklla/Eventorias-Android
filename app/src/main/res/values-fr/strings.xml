@@ -2,4 +2,7 @@
       <!-- Écran de connexion -->
       <string name="login_sign_in_google">Se connecter avec Google</string>
       <string name="login_sign_in_email">Se connecter par e-mail</string>
-  </resources>
+
+    <!-- États communs -->
+    <string name="loading_description">Chargement en cours</string>
+</resources>
