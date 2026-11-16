@@ -5,4 +5,5 @@
 
     <!-- États communs -->
     <string name="loading_description">Chargement en cours</string>
+    <string name="login_signed_in_placeholder">Signed in</string>
 </resources>
