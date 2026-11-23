@@ -8,7 +8,12 @@ interface EventRepository {
     /**
      * Événements, émis dès la collecte puis à chaque modification côté serveur.
      *
-     * Le flux se termine par une exception si la lecture échoue (droits insuffisants, par exemple).
+     * Une lecture en échec (droits insuffisants, par exemple) est émise sous forme
+     * d'échec, le flux n'est pas interrompu.
      */
-    val events: Flow<List<Event>>
+    val events: Flow<Result<List<Event>>>
+
+    /** Relance l'écoute des événements après un échec. */
+    fun retry()
 }
+
