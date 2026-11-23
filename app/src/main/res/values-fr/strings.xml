@@ -17,4 +17,18 @@
     <string name="event_list_add_action">Créer un événement</string>
     <string name="event_list_item_click_label">Voir le détail de l\'événement</string>
     <string name="event_author_description">Organisé par %1$s</string>
+    <string name="event_list_search_placeholder">Rechercher un événement</string>
+    <string name="event_list_search_close">Fermer la recherche</string>
+    <string name="event_list_empty">Aucun événement trouvé</string>
+    <string name="event_list_sort_by_date">Trier par date</string>
+    <string name="event_list_sort_date_ascending">Date croissante</string>
+    <string name="event_list_sort_date_descending">Date décroissante</string>
+    <string name="event_list_filter_by_category">Filtrer par catégorie</string>
+    <string name="event_category_all">Toutes les catégories</string>
+    <string name="event_category_music">Musique</string>
+    <string name="event_category_sport">Sport</string>
+    <string name="event_category_food">Cuisine</string>
+    <string name="event_category_art">Art</string>
+    <string name="event_category_tech">Technologie</string>
+    <string name="event_category_other">Autre</string>
 </resources>

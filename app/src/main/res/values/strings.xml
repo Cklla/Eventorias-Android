@@ -19,4 +19,18 @@
     <string name="event_list_add_action">Create an event</string>
     <string name="event_list_item_click_label">View event details</string>
     <string name="event_author_description">Organized by %1$s</string>
+    <string name="event_list_search_placeholder">Search events</string>
+    <string name="event_list_search_close">Close search</string>
+    <string name="event_list_empty">No events found</string>
+    <string name="event_list_sort_by_date">Sort by date</string>
+    <string name="event_list_sort_date_ascending">Date, ascending</string>
+    <string name="event_list_sort_date_descending">Date, descending</string>
+    <string name="event_list_filter_by_category">Filter by category</string>
+    <string name="event_category_all">All categories</string>
+    <string name="event_category_music">Music</string>
+    <string name="event_category_sport">Sport</string>
+    <string name="event_category_food">Food</string>
+    <string name="event_category_art">Art</string>
+    <string name="event_category_tech">Tech</string>
+    <string name="event_category_other">Other</string>
 </resources>
