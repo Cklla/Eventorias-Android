@@ -12,4 +12,11 @@
     <string name="error_message">An error has occurred, please try again later</string>
     <string name="error_try_again">Try again</string>
 
+    <!-- Liste des événements -->
+    <string name="event_list_title">Event list</string>
+    <string name="event_list_search_action">Search</string>
+    <string name="event_list_sort_action">Sort</string>
+    <string name="event_list_add_action">Create an event</string>
+    <string name="event_list_item_click_label">View event details</string>
+    <string name="event_author_description">Organized by %1$s</string>
 </resources>

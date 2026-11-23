@@ -9,4 +9,12 @@
     <string name="error_title">Erreur</string>
     <string name="error_message">Une erreur est survenue, veuillez réessayer plus tard</string>
     <string name="error_try_again">Réessayer</string>
+
+    <!-- Liste des événements -->
+    <string name="event_list_title">Liste des événements</string>
+    <string name="event_list_search_action">Rechercher</string>
+    <string name="event_list_sort_action">Trier</string>
+    <string name="event_list_add_action">Créer un événement</string>
+    <string name="event_list_item_click_label">Voir le détail de l\'événement</string>
+    <string name="event_author_description">Organisé par %1$s</string>
 </resources>
