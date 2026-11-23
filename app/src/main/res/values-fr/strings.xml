@@ -6,4 +6,7 @@
     <!-- États communs -->
     <string name="loading_description">Chargement en cours</string>
     <string name="login_signed_in_placeholder">Signed in</string>
+    <string name="error_title">Erreur</string>
+    <string name="error_message">Une erreur est survenue, veuillez réessayer plus tard</string>
+    <string name="error_try_again">Réessayer</string>
 </resources>
