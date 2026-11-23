@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import com.openclassrooms.eventorias.ui.eventlist.EventListRoute
 import com.openclassrooms.eventorias.ui.login.LoginRoute
 import com.openclassrooms.eventorias.ui.theme.EventoriasTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,7 +26,15 @@ class MainActivity : ComponentActivity() {
         setContent {
             EventoriasTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LoginRoute(modifier = Modifier.padding(innerPadding))
+                    LoginRoute(
+                        signedInContent = {
+                            EventListRoute(
+                                onEventClick = {},
+                                onAddEventClick = {}
+                            )
+                        },
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }

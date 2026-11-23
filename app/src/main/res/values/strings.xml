@@ -7,7 +7,6 @@
 
     <!-- États communs -->
     <string name="loading_description">Loading</string>
-    <string name="login_signed_in_placeholder">Signed in</string>
     <string name="error_title">Error</string>
     <string name="error_message">An error has occurred, please try again later</string>
     <string name="error_try_again">Try again</string>
