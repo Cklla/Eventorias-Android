@@ -3,7 +3,6 @@ package com.openclassrooms.eventorias.ui.eventdetail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.openclassrooms.eventorias.domain.repository.EventRepository
 import com.openclassrooms.eventorias.ui.navigation.EventDetailDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,7 +18,12 @@ class EventDetailViewModel @Inject constructor(
     private val eventRepository: EventRepository
 ) : ViewModel() {
 
-    private val eventId = savedStateHandle.toRoute<EventDetailDestination>().eventId
+    // Navigation range chaque argument de la route dans le SavedStateHandle, sous le nom
+    // de sa propriété. On lit la valeur directement plutôt que via toRoute(), qui exige
+    // un Bundle Android et empêche de tester le ViewModel en JVM pur.
+    private val eventId: String = checkNotNull(
+        savedStateHandle[EventDetailDestination::eventId.name]
+    )
 
     /**
      * Événement affiché, extrait du flux déjà partagé par le repository :
