@@ -6,12 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.openclassrooms.eventorias.ui.eventlist.EventListRoute
 import com.openclassrooms.eventorias.ui.login.LoginRoute
+import com.openclassrooms.eventorias.ui.navigation.MainScreen
 import com.openclassrooms.eventorias.ui.theme.EventoriasTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -27,16 +29,14 @@ class MainActivity : ComponentActivity() {
             EventoriasTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     LoginRoute(
-                        signedInContent = {
-                            EventListRoute(
-                                onEventClick = {},
-                                onAddEventClick = {}
-                            )
-                        },
-                        modifier = Modifier.padding(innerPadding)
+                        signedInContent = { MainScreen() },
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .consumeWindowInsets(innerPadding)
                     )
                 }
             }
         }
     }
 }
+

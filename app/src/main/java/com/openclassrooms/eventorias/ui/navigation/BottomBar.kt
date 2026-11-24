@@ -1,11 +1,16 @@
 package com.openclassrooms.eventorias.ui.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -25,23 +30,36 @@ fun BottomBar(
     onTabSelected: (BottomBarTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    NavigationBar(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
-        tonalElevation = 0.dp
+    // Le Box fournit le fond sur toute la largeur ; la barre, plus étroite, est centrée
+    // pour regrouper les onglets comme sur la maquette.
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.Center
     ) {
-        BottomBarTab.entries.forEach { tab ->
-            NavigationBarItem(
-                selected = tab == selectedTab,
-                onClick = { onTabSelected(tab) },
-                // Le libellé suffit pour TalkBack : l'icône est décorative.
-                icon = { Icon(painterResource(tab.iconRes), contentDescription = null) },
-                label = { Text(stringResource(tab.labelRes)) },
-                alwaysShowLabel = true
-            )
+        NavigationBar(
+            modifier = Modifier.widthIn(max = BottomBarMaxWidth),
+            containerColor = MaterialTheme.colorScheme.background,
+            tonalElevation = 0.dp
+        ) {
+            BottomBarTab.entries.forEach { tab ->
+                NavigationBarItem(
+                    selected = tab == selectedTab,
+                    onClick = { onTabSelected(tab) },
+                    // Le libellé suffit pour TalkBack : l'icône est décorative.
+                    icon = { Icon(painterResource(tab.iconRes), contentDescription = null) },
+                    label = { Text(stringResource(tab.labelRes)) },
+                    alwaysShowLabel = true
+                )
+            }
         }
     }
 }
+
+/** Largeur maximale de la barre : garde les deux onglets groupés au centre. */
+private val BottomBarMaxWidth = 160.dp
+
 
 @Preview
 @Composable
