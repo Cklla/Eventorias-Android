@@ -43,4 +43,5 @@
     <!-- Détail d'un événement -->
     <string name="event_detail_back_action">Back</string>
     <string name="event_detail_image_description">Photo of the event %1$s</string>
+    <string name="event_detail_image_error">Image unavailable</string>
 </resources>
