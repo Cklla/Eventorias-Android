@@ -6,6 +6,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import com.openclassrooms.eventorias.ui.eventdetail.EventDetailRoute
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.NavHost
@@ -33,19 +34,22 @@ fun MainScreen(modifier: Modifier = Modifier) {
     Scaffold(
         modifier = modifier,
         bottomBar = {
-            BottomBar(
-                selectedTab = selectedTab,
-                onTabSelected = { tab ->
-                    navController.navigate(tab.destination) {
-                        // Revient à l'écran de départ en gardant l'état de l'onglet quitté
-                        popUpTo<EventsDestination> { saveState = true }
-                        // Évite d'empiler une deuxième copie si on touche l'onglet déjà affiché
-                        launchSingleTop = true
-                        // Restaure l'état sauvegardé de l'onglet visé (défilement, etc.)
-                        restoreState = true
+            // Le détail est un écran plein format : pas de barre du bas
+            if (selectedTab != null) {
+                BottomBar(
+                    selectedTab = selectedTab,
+                    onTabSelected = { tab ->
+                        navController.navigate(tab.destination) {
+                            // Revient à l'écran de départ en gardant l'état de l'onglet quitté
+                            popUpTo<EventsDestination> { saveState = true }
+                            // Évite d'empiler une deuxième copie si on touche l'onglet déjà affiché
+                            launchSingleTop = true
+                            // Restaure l'état sauvegardé de l'onglet visé (défilement, etc.)
+                            restoreState = true
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     ) { innerPadding ->
         NavHost(
@@ -57,12 +61,17 @@ fun MainScreen(modifier: Modifier = Modifier) {
         ) {
             composable<EventsDestination> {
                 EventListRoute(
-                    onEventClick = {},
+                    onEventClick = { eventId ->
+                        navController.navigate(EventDetailDestination(eventId))
+                    },
                     onAddEventClick = {}
                 )
             }
             composable<ProfileDestination> {
                 ProfileScreen()
+            }
+            composable<EventDetailDestination> {
+                EventDetailRoute(onBackClick = { navController.popBackStack() })
             }
         }
     }
