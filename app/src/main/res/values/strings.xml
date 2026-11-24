@@ -32,4 +32,11 @@
     <string name="event_category_art">Art</string>
     <string name="event_category_tech">Tech</string>
     <string name="event_category_other">Other</string>
+
+    <!-- Barre de navigation -->
+    <string name="nav_events">Events</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Profil -->
+    <string name="profile_title">User profile</string>
 </resources>
