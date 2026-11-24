@@ -44,4 +44,8 @@
     <string name="event_detail_back_action">Back</string>
     <string name="event_detail_image_description">Photo of the event %1$s</string>
     <string name="event_detail_image_error">Image unavailable</string>
+    <string name="event_detail_map_description">Map showing the location of the event: %1$s</string>
+    <string name="event_detail_map_error">Map unavailable</string>
+    <string name="event_detail_map_attribution_osm" translatable="false">© OpenStreetMap contributors</string>
+    <string name="event_detail_map_attribution_geoapify" translatable="false">Powered by Geoapify</string>
 </resources>
