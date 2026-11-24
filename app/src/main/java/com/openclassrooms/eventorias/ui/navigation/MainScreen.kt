@@ -35,7 +35,16 @@ fun MainScreen(modifier: Modifier = Modifier) {
         bottomBar = {
             BottomBar(
                 selectedTab = selectedTab,
-                onTabSelected = { tab -> navController.navigate(tab.destination) }
+                onTabSelected = { tab ->
+                    navController.navigate(tab.destination) {
+                        // Revient à l'écran de départ en gardant l'état de l'onglet quitté
+                        popUpTo<EventsDestination> { saveState = true }
+                        // Évite d'empiler une deuxième copie si on touche l'onglet déjà affiché
+                        launchSingleTop = true
+                        // Restaure l'état sauvegardé de l'onglet visé (défilement, etc.)
+                        restoreState = true
+                    }
+                }
             )
         }
     ) { innerPadding ->
