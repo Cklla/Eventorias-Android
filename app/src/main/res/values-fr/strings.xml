@@ -37,4 +37,8 @@
 
     <!-- Profil -->
     <string name="profile_title">Profil utilisateur</string>
+
+    <!-- Détail d'un événement -->
+    <string name="event_detail_back_action">Retour</string>
+    <string name="event_detail_image_description">Photo de l\'événement %1$s</string>
 </resources>
