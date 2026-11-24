@@ -9,3 +9,7 @@ data object EventsDestination
 /** Onglet « Profile » : profil de l'utilisateur. */
 @Serializable
 data object ProfileDestination
+
+/** Détail d'un événement, identifié par son identifiant Firestore. */
+@Serializable
+data class EventDetailDestination(val eventId: String)
