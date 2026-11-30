@@ -44,4 +44,32 @@
     <string name="event_detail_image_error">Image indisponible</string>
     <string name="event_detail_map_description">Carte indiquant l\'emplacement de l\'événement</string>
     <string name="event_detail_map_error">Carte indisponible</string>
+
+    <!-- Création d'un événement -->
+    <string name="create_event_title">Création d\'un événement</string>
+    <string name="create_event_field_title">Titre</string>
+    <string name="create_event_placeholder_title">Nouvel événement</string>
+    <string name="create_event_field_description">Description</string>
+    <string name="create_event_placeholder_description">Touchez ici pour saisir votre description</string>
+    <string name="create_event_field_date">Date</string>
+    <string name="create_event_placeholder_date">JJ/MM/AAAA</string>
+    <string name="create_event_field_time">Heure</string>
+    <string name="create_event_placeholder_time">HH : MM</string>
+    <string name="create_event_field_address">Adresse</string>
+    <string name="create_event_placeholder_address">Saisissez l\'adresse complète</string>
+    <string name="create_event_field_category">Catégorie</string>
+    <string name="create_event_field_required">Ce champ est obligatoire</string>
+    <string name="create_event_photo_required">Veuillez ajouter une photo</string>
+    <string name="create_event_photo_description">Photo sélectionnée</string>
+    <string name="create_event_take_photo">Prendre une photo</string>
+    <string name="create_event_pick_photo">Choisir une photo dans la galerie</string>
+    <string name="create_event_validate">Valider</string>
+    <string name="create_event_dialog_confirm">OK</string>
+    <string name="create_event_dialog_cancel">Annuler</string>
+    <string name="create_event_time_picker_title">Choisir une heure</string>
+    <string name="create_event_error_address">Adresse introuvable. Vérifiez-la et réessayez</string>
+    <string name="create_event_error_photo_unreadable">Cette photo est illisible. Choisissez-en une
+  autre</string>
+    <string name="create_event_error_upload">La photo n\'a pas pu être envoyée. Réessayez</string>
+    <string name="create_event_error_save">L\'événement n\'a pas pu être enregistré. Réessayez</string>
 </resources>

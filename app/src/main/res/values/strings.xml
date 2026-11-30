@@ -48,4 +48,31 @@
     <string name="event_detail_map_error">Map unavailable</string>
     <string name="event_detail_map_attribution_osm" translatable="false">© OpenStreetMap contributors</string>
     <string name="event_detail_map_attribution_geoapify" translatable="false">Powered by Geoapify</string>
+
+    <!-- Création d'un événement -->
+    <string name="create_event_title">Creation of an event</string>
+    <string name="create_event_field_title">Title</string>
+    <string name="create_event_placeholder_title">New event</string>
+    <string name="create_event_field_description">Description</string>
+    <string name="create_event_placeholder_description">Tap here to enter your description</string>
+    <string name="create_event_field_date">Date</string>
+    <string name="create_event_placeholder_date">MM/DD/YYYY</string>
+    <string name="create_event_field_time">Time</string>
+    <string name="create_event_placeholder_time">HH : MM</string>
+    <string name="create_event_field_address">Address</string>
+    <string name="create_event_placeholder_address">Enter full address</string>
+    <string name="create_event_field_category">Category</string>
+    <string name="create_event_field_required">This field is required</string>
+    <string name="create_event_photo_required">Please add a photo</string>
+    <string name="create_event_photo_description">Selected photo</string>
+    <string name="create_event_take_photo">Take a photo</string>
+    <string name="create_event_pick_photo">Choose a photo from the gallery</string>
+    <string name="create_event_validate">Validate</string>
+    <string name="create_event_dialog_confirm">OK</string>
+    <string name="create_event_dialog_cancel">Cancel</string>
+    <string name="create_event_time_picker_title">Select a time</string>
+    <string name="create_event_error_address">Address not found. Check it and try again</string>
+    <string name="create_event_error_photo_unreadable">This photo cannot be read. Choose another one</string>
+    <string name="create_event_error_upload">The photo could not be sent. Try again</string>
+    <string name="create_event_error_save">The event could not be saved. Try again</string>
 </resources>
