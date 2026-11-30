@@ -1,6 +1,7 @@
 package com.openclassrooms.eventorias.testutil
 
 import com.openclassrooms.eventorias.domain.model.Event
+import com.openclassrooms.eventorias.domain.model.NewEvent
 import com.openclassrooms.eventorias.domain.repository.EventRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -11,6 +12,15 @@ class FakeEventRepository : EventRepository {
 
     var retryCount = 0
         private set
+
+    val createdEvents = mutableListOf<NewEvent>()
+
+    var createResult: Result<Unit> = Result.success(Unit)
+
+    override suspend fun createEvent(event: NewEvent): Result<Unit> {
+        createdEvents += event
+        return createResult
+    }
 
     override val events: Flow<Result<List<Event>>> = results
 

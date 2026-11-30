@@ -18,6 +18,14 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.FieldValue
+import com.openclassrooms.eventorias.domain.model.NewEvent
+import java.util.Date
+import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.tasks.await
+
 
 /**
  * Lit les événements dans Firestore avec un seul listener partagé entre tous les observateurs.
@@ -40,6 +48,15 @@ class FirestoreEventRepository @Inject constructor(
 
     override fun retry() {
         attempt.update { it + 1 }
+    }
+
+    override suspend fun createEvent(event: NewEvent): Result<Unit> = try {
+        firestore.collection(EVENTS_COLLECTION).add(event.toFirestoreData()).await()
+        Result.success(Unit)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
     }
 
     private fun listenToEvents(): Flow<Result<List<Event>>> = callbackFlow {
@@ -80,3 +97,23 @@ private fun DocumentSnapshot.toEvent(): Event? = Event(
 private fun String?.toEventCategory(): EventCategory =
     EventCategory.entries.firstOrNull { it.name.equals(this, ignoreCase = true) }
         ?: EventCategory.OTHER
+
+/** Champs du document, avec les types attendus par les règles de sécurité. */
+private fun NewEvent.toFirestoreData(): Map<String, Any> = mapOf(
+    "title" to title,
+    "description" to description,
+    "category" to category.toFirestoreValue(),
+    "dateTime" to Timestamp(Date(dateTimeMillis)),
+    "address" to address,
+    "latitude" to latitude,
+    "longitude" to longitude,
+    "imageUrl" to imageUrl,
+    "authorId" to authorId,
+    "authorName" to authorName,
+    "authorPhotoUrl" to authorPhotoUrl,
+    "createdAt" to FieldValue.serverTimestamp()
+)
+
+/** « MUSIC » devient « Music », valeur attendue par les règles Firestore. */
+private fun EventCategory.toFirestoreValue(): String =
+    name.lowercase(Locale.ROOT).replaceFirstChar { it.uppercase() }

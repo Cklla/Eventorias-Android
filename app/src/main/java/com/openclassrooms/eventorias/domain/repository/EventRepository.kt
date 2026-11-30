@@ -1,6 +1,7 @@
 package com.openclassrooms.eventorias.domain.repository
 
 import com.openclassrooms.eventorias.domain.model.Event
+import com.openclassrooms.eventorias.domain.model.NewEvent
 import kotlinx.coroutines.flow.Flow
 
 interface EventRepository {
@@ -15,5 +16,8 @@ interface EventRepository {
 
     /** Relance l'écoute des événements après un échec. */
     fun retry()
+
+    // Enregistre un nouvel événement
+    suspend fun createEvent(event: NewEvent): Result<Unit>
 }
 
