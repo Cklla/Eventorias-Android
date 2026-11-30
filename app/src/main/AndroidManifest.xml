@@ -54,7 +54,7 @@
 
         <!-- Reçoit les messages Firebase -->
         <service
-            android:name=".notification.EventoriasMessagingService"
+            android:name=".notifications.EventoriasMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

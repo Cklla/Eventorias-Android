@@ -2,6 +2,8 @@ package com.openclassrooms.eventorias.di
 
 import com.openclassrooms.eventorias.data.repository.FirebaseAuthRepository
 import com.openclassrooms.eventorias.data.repository.FirestoreEventRepository
+import com.openclassrooms.eventorias.data.repository.FirebaseMessagingRepository
+import com.openclassrooms.eventorias.domain.repository.MessagingRepository
 import com.openclassrooms.eventorias.data.repository.FirestoreUserRepository
 import com.openclassrooms.eventorias.domain.repository.AuthRepository
 import com.openclassrooms.eventorias.domain.repository.EventRepository
@@ -23,4 +25,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindUserRepository(impl: FirestoreUserRepository): UserRepository
+
+    @Binds
+    abstract fun bindMessagingRepository(impl: FirebaseMessagingRepository): MessagingRepository
 }
