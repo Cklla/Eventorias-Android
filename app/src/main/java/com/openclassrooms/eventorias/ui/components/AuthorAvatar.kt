@@ -18,14 +18,18 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.openclassrooms.eventorias.R
 
-/** Avatar rond de l'auteur ; sa première lettre s'affiche s'il n'a pas de photo. */
+/**
+ * Avatar rond d'un utilisateur ; sa première lettre s'affiche s'il n'a pas de photo.
+ *
+ * [description] est lue par TalkBack ; par défaut : « Organisé par … ».
+ */
 @Composable
 fun AuthorAvatar(
     name: String,
     photoUrl: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    description: String = stringResource(R.string.event_author_description, name)
 ) {
-    val description = stringResource(R.string.event_author_description, name)
     if (photoUrl.isNotBlank()) {
         AsyncImage(
             model = photoUrl,

@@ -43,6 +43,8 @@
     <string name="profile_notifications">Notifications</string>
     <string name="profile_sign_out">Se déconnecter</string>
     <string name="profile_action_error">L\'action n\'a pas pu aboutir. Réessayez</string>
+    <string name="profile_notifications_denied">Les notifications sont bloquées pour cette application.
+  Activez-les dans les paramètres du système</string>
 
     <!-- Détail d'un événement -->
     <string name="event_detail_back_action">Retour</string>

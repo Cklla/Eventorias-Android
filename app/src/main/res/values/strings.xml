@@ -45,6 +45,8 @@
     <string name="profile_notifications">Notifications</string>
     <string name="profile_sign_out">Sign out</string>
     <string name="profile_action_error">The action could not be completed. Try again</string>
+    <string name="profile_notifications_denied">Notifications are blocked for this app. Turn them on in the
+  system settings</string>
 
     <!-- Détail d'un événement -->
     <string name="event_detail_back_action">Back</string>

@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import com.openclassrooms.eventorias.ui.eventlist.EventListRoute
 import com.openclassrooms.eventorias.ui.profile.ProfileScreen
 import com.openclassrooms.eventorias.ui.createevent.CreateEventRoute
+import com.openclassrooms.eventorias.ui.profile.ProfileRoute
 
 /** Écran principal une fois connecté : barre du bas et navigation entre les écrans. */
 @Composable
@@ -68,7 +69,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 )
             }
             composable<ProfileDestination> {
-                ProfileScreen()
+                ProfileRoute()
             }
             composable<EventDetailDestination> {
                 EventDetailRoute(onBackClick = { navController.popBackStack() })
