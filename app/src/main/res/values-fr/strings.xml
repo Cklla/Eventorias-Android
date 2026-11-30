@@ -90,5 +90,6 @@
     <string name="notification_channel_id" translatable="false">events_channel</string>
     <string name="notification_channel_name">Événements</string>
     <string name="notification_channel_description">Rappels et nouvelles des événements</string>
+    <string name="reminder_text">Demain à %1$s</string>
 
 </resources>
