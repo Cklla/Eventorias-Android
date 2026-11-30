@@ -11,5 +11,18 @@ class FakeAuthRepository(initialUser: AuthUser? = null) : AuthRepository {
     private val user = MutableStateFlow(initialUser)
 
     override val currentUser: Flow<AuthUser?> = user
+
+    /** Nombre d'appels à [signOut]. */
+    var signOutCalls = 0
+        private set
+
+    /** Résultat renvoyé par [signOut]. */
+    var signOutResult: Result<Unit> = Result.success(Unit)
+
+    override suspend fun signOut(): Result<Unit> {
+        signOutCalls++
+        if (signOutResult.isSuccess) user.value = null
+        return signOutResult
+    }
 }
 

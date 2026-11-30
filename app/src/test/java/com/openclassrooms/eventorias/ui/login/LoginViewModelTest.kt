@@ -70,4 +70,6 @@ private class FakeAuthRepository : AuthRepository {
     override val currentUser: Flow<AuthUser?> = users
 
     suspend fun emit(user: AuthUser?) = users.emit(user)
+
+    override suspend fun signOut(): Result<Unit> = Result.success(Unit)
 }

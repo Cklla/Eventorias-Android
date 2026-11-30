@@ -6,4 +6,7 @@ interface AuthRepository {
 
     /** Utilisateur connecté (`null` si personne), mis à jour à chaque connexion ou déconnexion. */
     val currentUser: Flow<AuthUser?>
+
+    /** Déconnecte l'utilisateur. */
+    suspend fun signOut(): Result<Unit>
 }

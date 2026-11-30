@@ -2,8 +2,10 @@ package com.openclassrooms.eventorias.di
 
 import com.openclassrooms.eventorias.data.repository.FirebaseAuthRepository
 import com.openclassrooms.eventorias.data.repository.FirestoreEventRepository
+import com.openclassrooms.eventorias.data.repository.FirestoreUserRepository
 import com.openclassrooms.eventorias.domain.repository.AuthRepository
 import com.openclassrooms.eventorias.domain.repository.EventRepository
+import com.openclassrooms.eventorias.domain.repository.UserRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -18,4 +20,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindEventRepository(impl: FirestoreEventRepository): EventRepository
+
+    @Binds
+    abstract fun bindUserRepository(impl: FirestoreUserRepository): UserRepository
 }
