@@ -90,4 +90,7 @@
         <item quantity="one">%d participant</item>
         <item quantity="other">%d participants</item>
     </plurals>
+    <string name="notification_channel_id" translatable="false">events_channel</string>
+    <string name="notification_channel_name">Events</string>
+    <string name="notification_channel_description">Reminders and news about events</string>
 </resources>
