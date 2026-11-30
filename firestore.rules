@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function validEvent(data) {
+      return data.title is string && data.title.size() > 0 && data.title.size() <= 100
+        && data.description is string && data.description.size() <= 2000
+        && data.category in ['Music', 'Sport', 'Food', 'Art', 'Tech', 'Other']
+        && data.dateTime is timestamp
+        && data.address is string && data.address.size() > 0 && data.address.size() <= 300
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && data.imageUrl is string && data.imageUrl.size() <= 2048
+        && data.authorId is string
+        && data.authorName is string && data.authorName.size() <= 100
+        && data.authorPhotoUrl is string && data.authorPhotoUrl.size() <= 2048
+        && data.createdAt is timestamp;
+    }
+
+    function validUser(data) {
+      return data.keys().hasOnly(['firstName', 'lastName', 'email', 'photoUrl', 'notificationsEnabled',
+'installationId'])
+        && data.firstName is string && data.firstName.size() <= 100
+        && data.lastName is string && data.lastName.size() <= 100
+        && data.email is string && data.email.size() <= 320
+        && data.photoUrl is string && data.photoUrl.size() <= 2048
+        && data.notificationsEnabled is bool
+        && (!('installationId' in data) || (data.installationId is string && data.installationId.size() <= 4096));
+    }
+
+    // Liste des participants avant la modification (vide si le champ n'existe pas encore)
+    function participantsBefore() {
+      return resource.data.get('participantIds', []);
+    }
+
+    // Seul le champ des participants change
+    function onlyParticipantsChange() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['participantIds']);
+    }
+
+    // L'utilisateur s'ajoute lui-même, et personne d'autre
+    function joinsEvent() {
+      let before = participantsBefore();
+      let after = request.resource.data.participantIds;
+      return after is list
+        && !(request.auth.uid in before)
+        && after.hasAll(before)
+        && after.hasAll([request.auth.uid])
+        && after.size() == before.size() + 1;
+    }
+
+    // L'utilisateur se retire lui-même, et personne d'autre
+    function leavesEvent() {
+      let before = participantsBefore();
+      let after = request.resource.data.participantIds;
+      return after is list
+        && request.auth.uid in before
+        && before.hasAll(after)
+        && !(request.auth.uid in after)
+        && after.size() == before.size() - 1;
+    }
+
+    match /events/{eventId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && validEvent(request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'title', 'description', 'category', 'dateTime', 'address', 'latitude',
+          'longitude', 'imageUrl', 'authorId', 'authorName', 'authorPhotoUrl',
+          'participantIds', 'createdAt'
+        ])
+        && request.resource.data.participantIds == []
+        && request.resource.data.createdAt == request.time;
+      allow update: if isSignedIn() && (
+        // L'auteur modifie son événement, sans toucher aux participants
+        (resource.data.authorId == request.auth.uid
+          && request.resource.data.authorId == resource.data.authorId
+          && validEvent(request.resource.data)
+          && request.resource.data.get('participantIds', []) == participantsBefore())
+        // N'importe quel utilisateur connecté s'ajoute ou se retire lui-même
+        || (onlyParticipantsChange() && (joinsEvent() || leavesEvent()))
+      );
+      allow delete: if isSignedIn()
+        && resource.data.authorId == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && validUser(request.resource.data);
+    }
+  }
+}
