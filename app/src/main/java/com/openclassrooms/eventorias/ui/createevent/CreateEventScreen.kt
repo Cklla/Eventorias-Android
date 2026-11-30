@@ -77,8 +77,63 @@ import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.TimeZone
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private const val DEFAULT_HOUR = 12
+
+/** Point d'entrée de la création : relie [CreateEventScreen] à son [CreateEventViewModel]. */
+@Composable
+fun CreateEventRoute(
+    onBackClick: () -> Unit,
+    onCreated: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: CreateEventViewModel = hiltViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    // Adresse du fichier de la photo en cours de prise : gardée si l'écran est recréé
+    // (par exemple à la rotation) pendant que l'appareil photo est ouvert.
+    var pendingPhotoUri by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val takePhoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+        if (saved) pendingPhotoUri?.let(viewModel::onPhotoSelected)
+    }
+    val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let { viewModel.onPhotoSelected(it.toString()) }
+    }
+
+    // L'événement est créé : on quitte l'écran
+    LaunchedEffect(uiState.isCreated) {
+        if (uiState.isCreated) onCreated()
+    }
+
+    CreateEventScreen(
+        uiState = uiState,
+        onBackClick = onBackClick,
+        onTitleChange = viewModel::onTitleChange,
+        onDescriptionChange = viewModel::onDescriptionChange,
+        onCategorySelected = viewModel::onCategorySelected,
+        onDateSelected = viewModel::onDateSelected,
+        onTimeSelected = viewModel::onTimeSelected,
+        onAddressChange = viewModel::onAddressChange,
+        onTakePhotoClick = {
+            val photoUri = createPhotoUri(context)
+            pendingPhotoUri = photoUri.toString()
+            takePhoto.launch(photoUri)
+        },
+        onPickPhotoClick = {
+            pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        },
+        onValidateClick = viewModel::onValidateClick,
+        onErrorDismissed = viewModel::onErrorDismissed,
+        modifier = modifier
+    )
+}
 
 @Composable
 fun CreateEventScreen(
