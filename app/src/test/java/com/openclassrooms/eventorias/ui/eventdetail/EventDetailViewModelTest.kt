@@ -19,11 +19,11 @@ class EventDetailViewModelTest {
 
     private val repository = FakeEventRepository()
 
-    // Même clé que le paramètre de EventDetailDestination, lu par toRoute().
+    // Même nom que le paramètre eventId de la destination de navigation.
     private val savedStateHandle =
         SavedStateHandle(mapOf(EventDetailDestination::eventId.name to "2"))
 
-    // Créé à la première utilisation, donc après la mise en place du dispatcher de test.
+    // Créé seulement à la première utilisation, une fois la règle de test en place.
     private val viewModel by lazy { EventDetailViewModel(savedStateHandle, repository) }
 
     @Test

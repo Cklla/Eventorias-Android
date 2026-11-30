@@ -18,12 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.openclassrooms.eventorias.ui.theme.EventoriasTheme
 
-/**
- * Barre de navigation inférieure à deux onglets.
- *
- * Elle ne connaît pas le contrôleur de navigation : elle reçoit l'onglet
- * sélectionné et notifie le choix de l'utilisateur.
- */
+/** Barre de navigation du bas, avec les onglets Events et Profile. */
 @Composable
 fun BottomBar(
     selectedTab: BottomBarTab?,

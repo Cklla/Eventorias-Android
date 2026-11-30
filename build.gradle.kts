@@ -5,7 +5,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        // Force une version du plugin Kotlin plus récente que celle embarquée par AGP
+        // Utilise une version de Kotlin plus récente que celle fournie avec AGP (nécessaire pour FirebaseUI)
         classpath(libs.kotlin.gradle.plugin)
     }
 }

@@ -3,7 +3,7 @@
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
-    <!-- Soleil : 10 rayons, avec un trou central découpé (evenOdd) -->
+    <!-- Soleil : 10 rayons, avec un trou au centre -->
     <path
         android:fillColor="#FFFFFF"
         android:fillType="evenOdd"

@@ -9,7 +9,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
-// Remplace le dispatcher Main (absent des tests JVM) pour que viewModelScope fonctionne.
+// Règle de test : permet de tester les ViewModels sans appareil Android.
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainDispatcherRule(
     private val dispatcher: TestDispatcher = UnconfinedTestDispatcher()

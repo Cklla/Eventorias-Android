@@ -23,8 +23,7 @@ class EventListViewModelTest {
 
     private val repository = FakeEventRepository()
 
-    // Créé à la première utilisation, donc après la mise en place du dispatcher de test
-    // par la règle : sinon viewModelScope tourne sur un vrai thread.
+    // Créé seulement à la première utilisation, une fois la règle de test en place.
     private val viewModel by lazy { EventListViewModel(repository) }
 
     @Test
@@ -150,8 +149,7 @@ class EventListViewModelTest {
         assertEquals(listOf("5", "4", "1"), displayedIds())
     }
 
-    // Le StateFlow n'est actif que s'il a un abonné : on en garde un en arrière-plan
-    // pour pouvoir lire directement sa valeur courante.
+    // On écoute l'état en arrière-plan pour pouvoir lire sa valeur dans le test.
     private suspend fun TestScope.showEvents() {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.uiState.collect {}

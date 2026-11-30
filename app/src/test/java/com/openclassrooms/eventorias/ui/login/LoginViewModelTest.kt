@@ -48,7 +48,7 @@ class LoginViewModelTest {
             authRepository.emit(null)
             assertEquals(LoginUiState.SignedOut, awaitItem())
 
-            // Le compte apparaît avant la fin du parcours FirebaseUI : on reste sur le parcours
+            // L'utilisateur apparaît avant la fin de la connexion : on reste sur l'écran de connexion
             authRepository.emit(USER)
             advanceUntilIdle()
             expectNoEvents()
@@ -63,7 +63,7 @@ class LoginViewModelTest {
     }
 }
 
-// Rejoue la dernière valeur, comme le listener Firebase qui répond dès l'enregistrement.
+// Faux repository pour les tests, sans Firebase.
 private class FakeAuthRepository : AuthRepository {
     private val users = MutableSharedFlow<AuthUser?>(replay = 1)
 

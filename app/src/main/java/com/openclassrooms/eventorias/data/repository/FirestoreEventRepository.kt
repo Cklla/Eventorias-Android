@@ -28,10 +28,9 @@ import kotlinx.coroutines.tasks.await
 
 
 /**
- * Lit les événements dans Firestore avec un seul listener partagé entre tous les observateurs.
+ * Lit et écrit les événements dans Firestore.
  *
- * Le listener reste actif tant qu'un observateur est présent, puis [STOP_TIMEOUT_MILLIS]
- * après le dernier : un changement d'onglet ne coûte aucune lecture.
+ * Une seule écoute est partagée par tous les écrans : changer d'onglet ne relance pas de lecture.
  */
 @Singleton
 class FirestoreEventRepository @Inject constructor(
@@ -77,7 +76,7 @@ class FirestoreEventRepository @Inject constructor(
     }
 }
 
-/** Convertit un document Firestore en [Event], ou `null` s'il manque un champ indispensable. */
+/** Transforme un document Firestore en [Event] (`null` s'il manque un champ important). */
 private fun DocumentSnapshot.toEvent(): Event? = Event(
     id = id,
     title = getString("title") ?: return null,
@@ -93,12 +92,12 @@ private fun DocumentSnapshot.toEvent(): Event? = Event(
     authorPhotoUrl = getString("authorPhotoUrl").orEmpty()
 )
 
-/** Les valeurs inconnues ou absentes retombent sur [EventCategory.OTHER]. */
+/** Si la catégorie est inconnue ou absente, on utilise [EventCategory.OTHER]. */
 private fun String?.toEventCategory(): EventCategory =
     EventCategory.entries.firstOrNull { it.name.equals(this, ignoreCase = true) }
         ?: EventCategory.OTHER
 
-/** Champs du document, avec les types attendus par les règles de sécurité. */
+/** Prépare les champs à envoyer à Firestore. */
 private fun NewEvent.toFirestoreData(): Map<String, Any> = mapOf(
     "title" to title,
     "description" to description,

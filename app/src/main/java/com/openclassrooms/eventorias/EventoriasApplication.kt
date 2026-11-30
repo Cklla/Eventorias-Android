@@ -3,10 +3,7 @@ package com.openclassrooms.eventorias
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
-/**
- * Point d'entrée de l'app : l'annotation déclenche la génération
- * du conteneur d'injection de dépendances de Hilt
- */
+/** Classe de départ de l'application : elle active Hilt (injection de dépendances). */
 @HiltAndroidApp
 class EventoriasApplication : Application() {
 }

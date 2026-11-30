@@ -18,17 +18,12 @@ class EventDetailViewModel @Inject constructor(
     private val eventRepository: EventRepository
 ) : ViewModel() {
 
-    // Navigation range chaque argument de la route dans le SavedStateHandle, sous le nom
-    // de sa propriété. On lit la valeur directement plutôt que via toRoute(), qui exige
-    // un Bundle Android et empêche de tester le ViewModel en JVM pur.
+    // Identifiant de l'événement transmis par la navigation.
     private val eventId: String = checkNotNull(
         savedStateHandle[EventDetailDestination::eventId.name]
     )
 
-    /**
-     * Événement affiché, extrait du flux déjà partagé par le repository :
-     * ouvrir le détail ne déclenche aucune nouvelle lecture.
-     */
+    /** Événement affiché, pris dans la liste déjà chargée : aucune nouvelle lecture. */
     val uiState: StateFlow<EventDetailUiState> = eventRepository.events
         .map { result ->
             result.fold(

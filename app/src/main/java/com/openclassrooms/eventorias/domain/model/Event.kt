@@ -3,10 +3,8 @@ package com.openclassrooms.eventorias.domain.model
 /**
  * Événement affiché dans la liste et le détail.
  *
- * @property id identifiant du document Firestore.
- * @property dateTimeMillis date et heure de l'événement, en millisecondes depuis l'epoch (UTC).
- * @property authorName nom de l'auteur, recopié dans l'événement pour ne pas lire son profil.
- * @property authorPhotoUrl avatar de l'auteur, chaîne vide s'il n'en a pas.
+ * @property dateTimeMillis date et heure, en millisecondes depuis le 1er janvier 1970.
+ * @property authorName nom de l'auteur, copié dans l'événement pour ne pas relire son profil.
  */
 data class Event(
     val id: String,

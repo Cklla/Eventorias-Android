@@ -1,11 +1,6 @@
 package com.openclassrooms.eventorias.domain.model
 
-/**
- * Événement à créer, avant que Firestore lui attribue un identifiant.
- *
- * @property dateTimeMillis date et heure de l'événement, en millisecondes depuis l'epoch (UTC).
- * @property imageUrl adresse de la photo hébergée, chaîne vide si l'événement n'en a pas.
- */
+/** Événement en cours de création : il n'a pas encore d'identifiant. */
 data class NewEvent(
     val title: String,
     val description: String,

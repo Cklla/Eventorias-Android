@@ -6,18 +6,13 @@ import kotlinx.coroutines.flow.Flow
 
 interface EventRepository {
 
-    /**
-     * Événements, émis dès la collecte puis à chaque modification côté serveur.
-     *
-     * Une lecture en échec (droits insuffisants, par exemple) est émise sous forme
-     * d'échec, le flux n'est pas interrompu.
-     */
+    /** Liste des événements, mise à jour automatiquement quand elle change. */
     val events: Flow<Result<List<Event>>>
 
-    /** Relance l'écoute des événements après un échec. */
+    /** Relance le chargement des événements après une erreur. */
     fun retry()
 
-    // Enregistre un nouvel événement dans Firestore.
+    /** Enregistre un nouvel événement dans Firestore. */
     suspend fun createEvent(event: NewEvent): Result<Unit>
 }
 

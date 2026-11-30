@@ -157,7 +157,7 @@ private fun EventDetailContent(event: Event, modifier: Modifier = Modifier) {
     }
 }
 
-/** Grande photo de l'événement, avec un fond neutre pendant le chargement et un pictogramme en cas d'échec. */
+/** Grande photo de l'événement, avec un fond neutre pendant le chargement et un pictogramme en cas d'erreur. */
 @Composable
 private fun EventImage(event: Event) {
     SubcomposeAsyncImage(

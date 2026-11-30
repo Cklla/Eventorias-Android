@@ -47,7 +47,7 @@ fun ErrorScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Le pictogramme est décoratif : le titre et le message portent l'information.
+        // Pas de description : le titre et le message disent déjà tout.
         Box(
             modifier = Modifier
                 .size(56.dp)

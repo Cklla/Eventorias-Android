@@ -17,10 +17,8 @@ class LoginViewModel @Inject constructor(
     authRepository: AuthRepository
 ) : ViewModel() {
 
-    // Vrai dès que le parcours de connexion est affiché, jusqu'à ce qu'il soit terminé.
-    // Firebase signale l'utilisateur dès la création du compte, avant que FirebaseUI ait
-    // fini d'enregistrer le nom et le mot de passe. On garde donc son écran affiché
-    // jusqu'à onSignInSuccess.
+    // Vrai tant que la connexion n'est pas terminée. Firebase connaît l'utilisateur
+    // avant la fin de l'inscription : on attend donc la fin avant de changer d'écran.
     private val signInInProgress = MutableStateFlow(false)
 
     val uiState: StateFlow<LoginUiState> = authRepository.currentUser
@@ -34,7 +32,7 @@ class LoginViewModel @Inject constructor(
             initialValue = LoginUiState.Loading
         )
 
-    // À appeler quand le parcours de connexion est entièrement terminé.
+    // À appeler quand la connexion est terminée.
     fun onSignInCompleted() {
         signInInProgress.value = false
     }

@@ -16,10 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import com.openclassrooms.eventorias.ui.eventlist.EventListRoute
 import com.openclassrooms.eventorias.ui.profile.ProfileScreen
 
-/**
- * Conteneur de l'application connectée : barre de navigation inférieure
- * et graphe de navigation entre les écrans.
- */
+/** Écran principal une fois connecté : barre du bas et navigation entre les écrans. */
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
     val navController = rememberNavController()

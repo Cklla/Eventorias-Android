@@ -20,10 +20,7 @@ private val EventoriasColorScheme = darkColorScheme(
     surfaceContainerHighest = DarkSurfaceHighest
 )
 
-/**
- * Thème de l'application. Il est toujours sombre, conformément à la maquette :
- * ni thème clair, ni couleurs dynamiques du système.
- */
+/** Thème de l'application : toujours sombre, comme sur la maquette. */
 @Composable
 fun EventoriasTheme(content: @Composable () -> Unit) {
     MaterialTheme(

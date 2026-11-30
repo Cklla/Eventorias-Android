@@ -37,7 +37,7 @@ private const val GEOAPIFY_URL = "https://www.geoapify.com/"
 private const val MAP_WIDTH = 150
 private const val MAP_HEIGHT = 75
 
-// L'image est demandée à 2× la taille affichée pour rester nette sur un écran dense.
+// L'image est demandée 2 fois plus grande que son affichage, pour rester nette.
 private const val MAP_IMAGE_SCALE = 2
 
 /** Adresse de l'événement à gauche, vignette de carte à droite, puis l'attribution des sources. */

@@ -6,7 +6,7 @@ import com.openclassrooms.eventorias.domain.repository.EventRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 
-// Rejoue la dernière valeur, comme le listener Firestore partagé du vrai repository.
+// Faux repository pour les tests, sans Firestore.
 class FakeEventRepository : EventRepository {
     private val results = MutableSharedFlow<Result<List<Event>>>(replay = 1)
 

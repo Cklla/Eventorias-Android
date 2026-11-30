@@ -7,7 +7,7 @@ sealed interface EventDetailUiState {
 
     data object Loading : EventDetailUiState
 
-    /** Lecture en échec, ou événement introuvable (identifiant inconnu ou événement supprimé). */
+    /** Chargement impossible, ou événement introuvable. */
     data object Error : EventDetailUiState
 
     data class Success(val event: Event) : EventDetailUiState
