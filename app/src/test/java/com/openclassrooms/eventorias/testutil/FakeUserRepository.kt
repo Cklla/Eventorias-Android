@@ -19,6 +19,12 @@ class FakeUserRepository : UserRepository {
     /** Résultat renvoyé par [setNotificationsEnabled]. */
     var setNotificationsResult: Result<Unit> = Result.success(Unit)
 
+    /** Identifiants d'installation reçus : identifiant de l'utilisateur et identifiant d'installation. */
+    val savedInstallationIds = mutableListOf<Pair<String, String>>()
+
+    /** Résultat renvoyé par [saveInstallationId]. */
+    var saveInstallationIdResult: Result<Unit> = Result.success(Unit)
+
     override fun observeProfile(user: AuthUser): Flow<Result<UserProfile>> {
         observedUsers += user
         return profiles
@@ -27,6 +33,11 @@ class FakeUserRepository : UserRepository {
     override suspend fun setNotificationsEnabled(uid: String, enabled: Boolean): Result<Unit> {
         notificationChanges += uid to enabled
         return setNotificationsResult
+    }
+
+    override suspend fun saveInstallationId(uid: String, installationId: String): Result<Unit> {
+        savedInstallationIds += uid to installationId
+        return saveInstallationIdResult
     }
 
     suspend fun emit(result: Result<UserProfile>) = profiles.emit(result)

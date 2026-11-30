@@ -55,6 +55,18 @@ class FirestoreUserRepository @Inject constructor(
             Result.failure(e)
         }
 
+    override suspend fun saveInstallationId(uid: String, installationId: String): Result<Unit> =
+        try {
+            firestore.collection(USERS_COLLECTION).document(uid)
+                .update(INSTALLATION_ID_FIELD, installationId)
+                .await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+
     /** Recopie l'e-mail et la photo du compte dans le profil quand ils ont changé. */
     private fun syncWithAccount(
         document: DocumentReference,
@@ -73,6 +85,7 @@ class FirestoreUserRepository @Inject constructor(
     private companion object {
         const val USERS_COLLECTION = "users"
         const val NOTIFICATIONS_FIELD = "notificationsEnabled"
+        const val INSTALLATION_ID_FIELD = "installationId"
     }
 }
 

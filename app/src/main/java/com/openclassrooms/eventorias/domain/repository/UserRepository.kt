@@ -11,4 +11,7 @@ interface UserRepository {
 
     /** Enregistre le choix de l'utilisateur pour les notifications. */
     suspend fun setNotificationsEnabled(uid: String, enabled: Boolean): Result<Unit>
+
+    /** Enregistre l'identifiant d'installation de l'appareil dans le profil de l'utilisateur. */
+    suspend fun saveInstallationId(uid: String, installationId: String): Result<Unit>
 }
