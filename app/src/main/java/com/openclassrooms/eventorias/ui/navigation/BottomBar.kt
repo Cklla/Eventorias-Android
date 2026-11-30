@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,7 +35,8 @@ fun BottomBar(
         contentAlignment = Alignment.Center
     ) {
         NavigationBar(
-            modifier = Modifier.widthIn(max = BottomBarMaxWidth),
+            // La largeur suit la taille de police pour que les libellés ne passent pas à la ligne
+            modifier = Modifier.widthIn(max = BottomBarMaxWidth * LocalDensity.current.fontScale),
             containerColor = MaterialTheme.colorScheme.background,
             tonalElevation = 0.dp
         ) {

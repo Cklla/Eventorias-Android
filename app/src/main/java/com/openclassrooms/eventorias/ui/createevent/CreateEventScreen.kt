@@ -73,6 +73,7 @@ import com.openclassrooms.eventorias.R
 import com.openclassrooms.eventorias.domain.model.EventCategory
 import com.openclassrooms.eventorias.ui.eventlist.labelRes
 import com.openclassrooms.eventorias.ui.theme.EventoriasTheme
+import com.openclassrooms.eventorias.ui.theme.accentTextButtonColors
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
@@ -542,12 +543,15 @@ private fun EventDatePickerDialog(
     DatePickerDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = { state.selectedDateMillis?.let(onConfirm) ?: onDismiss() }) {
+            TextButton(
+                onClick = { state.selectedDateMillis?.let(onConfirm) ?: onDismiss() },
+                colors = accentTextButtonColors()
+            ) {
                 Text(stringResource(R.string.create_event_dialog_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, colors = accentTextButtonColors()) {
                 Text(stringResource(R.string.create_event_dialog_cancel))
             }
         }
@@ -574,12 +578,15 @@ private fun EventTimePickerDialog(
         title = { Text(stringResource(R.string.create_event_time_picker_title)) },
         text = { TimePicker(state = state) },
         confirmButton = {
-            TextButton(onClick = { onConfirm(state.hour, state.minute) }) {
+            TextButton(
+                onClick = { onConfirm(state.hour, state.minute) },
+                colors = accentTextButtonColors()
+            ) {
                 Text(stringResource(R.string.create_event_dialog_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss, colors = accentTextButtonColors()) {
                 Text(stringResource(R.string.create_event_dialog_cancel))
             }
         }

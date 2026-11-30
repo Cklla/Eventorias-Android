@@ -13,6 +13,8 @@ import com.firebase.ui.auth.configuration.authUIConfiguration
 import com.firebase.ui.auth.configuration.theme.AuthUITheme
 import com.firebase.ui.auth.ui.screens.FirebaseAuthScreen
 import com.openclassrooms.eventorias.ui.components.LoadingScreen
+import com.openclassrooms.eventorias.ui.theme.AccentRedLight
+import com.openclassrooms.eventorias.ui.theme.DarkBackground
 
 private const val TAG = "LoginScreen"
 
@@ -57,7 +59,12 @@ private fun SignInFlow(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val authTheme = AuthUITheme.fromMaterialTheme()
+    // Les écrans FirebaseUI (formulaire, boîtes de dialogue) utilisent un rouge clair :
+    // le rouge de la maquette n'a pas assez de contraste pour du texte sur fond sombre.
+    val materialTheme = AuthUITheme.fromMaterialTheme()
+    val authTheme = materialTheme.copy(
+        colorScheme = materialTheme.colorScheme.copy(primary = AccentRedLight, onPrimary = DarkBackground)
+    )
     val configuration = remember(context, authTheme) {
         authUIConfiguration {
             this.context = context

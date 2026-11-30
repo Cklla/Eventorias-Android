@@ -1,5 +1,6 @@
 package com.openclassrooms.eventorias.ui.theme
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -19,6 +20,10 @@ private val EventoriasColorScheme = darkColorScheme(
     onSurfaceVariant = TextSecondary,
     surfaceContainerHighest = DarkSurfaceHighest
 )
+
+/** Couleurs des boutons texte : le rouge de la maquette est trop sombre pour du texte sur fond sombre. */
+@Composable
+fun accentTextButtonColors() = ButtonDefaults.textButtonColors(contentColor = AccentRedLight)
 
 /** Thème de l'application : toujours sombre, comme sur la maquette. */
 @Composable
