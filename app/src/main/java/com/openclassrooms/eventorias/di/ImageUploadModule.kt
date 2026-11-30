@@ -1,8 +1,10 @@
 package com.openclassrooms.eventorias.di
 
 import com.openclassrooms.eventorias.BuildConfig
+import com.openclassrooms.eventorias.data.imageupload.AndroidImageCompressor
 import com.openclassrooms.eventorias.data.imageupload.CloudinaryApi
 import com.openclassrooms.eventorias.data.imageupload.CloudinaryImageUploader
+import com.openclassrooms.eventorias.domain.imageupload.ImageCompressor
 import com.openclassrooms.eventorias.domain.imageupload.ImageUploader
 import dagger.Module
 import dagger.Provides
@@ -32,4 +34,7 @@ object ImageUploadModule {
 
     @Provides
     fun provideImageUploader(impl: CloudinaryImageUploader): ImageUploader = impl
+
+    @Provides
+    fun provideImageCompressor(impl: AndroidImageCompressor): ImageCompressor = impl
 }
