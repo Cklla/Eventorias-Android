@@ -39,6 +39,12 @@
 
     <!-- Profil -->
     <string name="profile_title">User profile</string>
+    <string name="profile_avatar_description">Your profile picture</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_email_label">E-mail</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_action_error">The action could not be completed. Try again</string>
 
     <!-- Détail d'un événement -->
     <string name="event_detail_back_action">Back</string>

@@ -37,6 +37,12 @@
 
     <!-- Profil -->
     <string name="profile_title">Profil utilisateur</string>
+    <string name="profile_avatar_description">Votre photo de profil</string>
+    <string name="profile_name_label">Nom</string>
+    <string name="profile_email_label">E-mail</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_sign_out">Se déconnecter</string>
+    <string name="profile_action_error">L\'action n\'a pas pu aboutir. Réessayez</string>
 
     <!-- Détail d'un événement -->
     <string name="event_detail_back_action">Retour</string>
