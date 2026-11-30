@@ -52,6 +52,15 @@
                 android:value="" />
         </service>
 
+        <!-- Reçoit les messages Firebase -->
+        <service
+            android:name=".notification.EventoriasMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
         <!-- Icône et canal utilisés par Firebase pour les notifications reçues en arrière-plan -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
