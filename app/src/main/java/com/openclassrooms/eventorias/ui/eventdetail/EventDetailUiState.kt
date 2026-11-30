@@ -10,5 +10,9 @@ sealed interface EventDetailUiState {
     /** Chargement impossible, ou événement introuvable. */
     data object Error : EventDetailUiState
 
-    data class Success(val event: Event) : EventDetailUiState
+    /** [isParticipating] vaut `true` si l'utilisateur connecté participe à l'événement. */
+    data class Success(
+        val event: Event,
+        val isParticipating: Boolean = false
+    ) : EventDetailUiState
 }

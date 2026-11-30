@@ -5,6 +5,7 @@ package com.openclassrooms.eventorias.domain.model
  *
  * @property dateTimeMillis date et heure, en millisecondes depuis le 1er janvier 1970.
  * @property authorName nom de l'auteur, copié dans l'événement pour ne pas relire son profil.
+ * @property participantIds identifiants des utilisateurs qui participent à l'événement.
  */
 data class Event(
     val id: String,
@@ -18,5 +19,6 @@ data class Event(
     val imageUrl: String,
     val authorId: String,
     val authorName: String,
-    val authorPhotoUrl: String
+    val authorPhotoUrl: String,
+    val participantIds: List<String> = emptyList()
 )

@@ -11,21 +11,27 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -53,10 +59,14 @@ fun EventDetailRoute(
     viewModel: EventDetailViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val participationFailed by viewModel.participationFailed.collectAsStateWithLifecycle()
     EventDetailScreen(
         uiState = uiState,
+        participationFailed = participationFailed,
         onBackClick = onBackClick,
         onRetry = viewModel::onRetry,
+        onParticipationClick = viewModel::onParticipationClick,
+        onParticipationErrorShown = viewModel::onParticipationErrorShown,
         modifier = modifier
     )
 }
@@ -64,16 +74,31 @@ fun EventDetailRoute(
 @Composable
 fun EventDetailScreen(
     uiState: EventDetailUiState,
+    participationFailed: Boolean,
     onBackClick: () -> Unit,
     onRetry: () -> Unit,
+    onParticipationClick: () -> Unit,
+    onParticipationErrorShown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val event = (uiState as? EventDetailUiState.Success)?.event
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // Si la participation n'a pas pu être enregistrée, on affiche un message en bas.
+    val participationErrorMessage = stringResource(R.string.event_detail_participation_error)
+    LaunchedEffect(participationFailed) {
+        if (participationFailed) {
+            snackbarHostState.showSnackbar(participationErrorMessage)
+            onParticipationErrorShown()
+        }
+    }
+
     Scaffold(
         modifier = modifier,
         topBar = {
             EventDetailTopBar(title = event?.title.orEmpty(), onBackClick = onBackClick)
-        }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
         when (uiState) {
@@ -81,6 +106,8 @@ fun EventDetailScreen(
             EventDetailUiState.Error -> ErrorScreen(onRetry = onRetry, modifier = contentModifier)
             is EventDetailUiState.Success -> EventDetailContent(
                 event = uiState.event,
+                isParticipating = uiState.isParticipating,
+                onParticipationClick = onParticipationClick,
                 modifier = contentModifier
             )
         }
@@ -119,7 +146,12 @@ private fun EventDetailTopBar(title: String, onBackClick: () -> Unit) {
 }
 
 @Composable
-private fun EventDetailContent(event: Event, modifier: Modifier = Modifier) {
+private fun EventDetailContent(
+    event: Event,
+    isParticipating: Boolean,
+    onParticipationClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val date = remember(event.dateTimeMillis) {
         DateFormat.getDateInstance(DateFormat.LONG).format(Date(event.dateTimeMillis))
     }
@@ -153,7 +185,47 @@ private fun EventDetailContent(event: Event, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
-        EventLocation(event = event, modifier = Modifier.padding(16.dp))
+        ParticipationRow(
+            participantCount = event.participantIds.size,
+            isParticipating = isParticipating,
+            onClick = onParticipationClick,
+            modifier = Modifier.padding(16.dp)
+        )
+        EventLocation(event = event, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+    }
+}
+
+/** Nombre de participants, et bouton pour participer ou annuler sa participation. */
+@Composable
+private fun ParticipationRow(
+    participantCount: Int,
+    isParticipating: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = pluralStringResource(
+                R.plurals.event_detail_participants,
+                participantCount,
+                participantCount
+            ),
+            color = MaterialTheme.colorScheme.onBackground,
+            style = MaterialTheme.typography.bodyLarge
+        )
+        if (isParticipating) {
+            OutlinedButton(onClick = onClick) {
+                Text(stringResource(R.string.event_detail_cancel_participation))
+            }
+        } else {
+            Button(onClick = onClick) {
+                Text(stringResource(R.string.event_detail_participate))
+            }
+        }
     }
 }
 
@@ -236,9 +308,15 @@ private val previewEvent = Event(
 private fun EventDetailScreenPreview() {
     EventoriasTheme {
         EventDetailScreen(
-            uiState = EventDetailUiState.Success(previewEvent),
+            uiState = EventDetailUiState.Success(
+                event = previewEvent.copy(participantIds = listOf("u1", "u2", "u3")),
+                isParticipating = true
+            ),
+            participationFailed = false,
             onBackClick = {},
-            onRetry = {}
+            onRetry = {},
+            onParticipationClick = {},
+            onParticipationErrorShown = {}
         )
     }
 }
@@ -249,8 +327,11 @@ private fun EventDetailScreenErrorPreview() {
     EventoriasTheme {
         EventDetailScreen(
             uiState = EventDetailUiState.Error,
+            participationFailed = false,
             onBackClick = {},
-            onRetry = {}
+            onRetry = {},
+            onParticipationClick = {},
+            onParticipationErrorShown = {}
         )
     }
 }

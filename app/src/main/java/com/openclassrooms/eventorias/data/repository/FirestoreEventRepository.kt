@@ -58,6 +58,27 @@ class FirestoreEventRepository @Inject constructor(
         Result.failure(e)
     }
 
+    override suspend fun setParticipation(
+        eventId: String,
+        userId: String,
+        isParticipating: Boolean
+    ): Result<Unit> = try {
+        // Firestore ajoute ou retire l'identifiant dans la liste, directement sur le serveur
+        val change = if (isParticipating) {
+            FieldValue.arrayUnion(userId)
+        } else {
+            FieldValue.arrayRemove(userId)
+        }
+        firestore.collection(EVENTS_COLLECTION).document(eventId)
+            .update("participantIds", change)
+            .await()
+        Result.success(Unit)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
     private fun listenToEvents(): Flow<Result<List<Event>>> = callbackFlow {
         val registration = firestore.collection(EVENTS_COLLECTION)
             .addSnapshotListener { snapshot, error ->
@@ -89,7 +110,8 @@ private fun DocumentSnapshot.toEvent(): Event? = Event(
     imageUrl = getString("imageUrl").orEmpty(),
     authorId = getString("authorId") ?: return null,
     authorName = getString("authorName").orEmpty(),
-    authorPhotoUrl = getString("authorPhotoUrl").orEmpty()
+    authorPhotoUrl = getString("authorPhotoUrl").orEmpty(),
+    participantIds = (get("participantIds") as? List<*>).orEmpty().filterIsInstance<String>()
 )
 
 /** Si la catégorie est inconnue ou absente, on utilise [EventCategory.OTHER]. */
@@ -110,6 +132,7 @@ private fun NewEvent.toFirestoreData(): Map<String, Any> = mapOf(
     "authorId" to authorId,
     "authorName" to authorName,
     "authorPhotoUrl" to authorPhotoUrl,
+    "participantIds" to emptyList<String>(),
     "createdAt" to FieldValue.serverTimestamp()
 )
 

@@ -17,6 +17,19 @@ class FakeEventRepository : EventRepository {
 
     var createResult: Result<Unit> = Result.success(Unit)
 
+    val participationChanges = mutableListOf<Triple<String, String, Boolean>>()
+
+    var participationResult: Result<Unit> = Result.success(Unit)
+
+    override suspend fun setParticipation(
+        eventId: String,
+        userId: String,
+        isParticipating: Boolean
+    ): Result<Unit> {
+        participationChanges += Triple(eventId, userId, isParticipating)
+        return participationResult
+    }
+
     override suspend fun createEvent(event: NewEvent): Result<Unit> {
         createdEvents += event
         return createResult

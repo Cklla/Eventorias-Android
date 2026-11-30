@@ -72,4 +72,11 @@
   autre</string>
     <string name="create_event_error_upload">La photo n\'a pas pu être envoyée. Réessayez</string>
     <string name="create_event_error_save">L\'événement n\'a pas pu être enregistré. Réessayez</string>
+    <string name="event_detail_participate">Je participe</string>
+    <string name="event_detail_cancel_participation">Annuler ma participation</string>
+    <string name="event_detail_participation_error">Votre participation n\'a pas pu être enregistrée. Réessayez</string>
+    <plurals name="event_detail_participants">
+        <item quantity="one">%d participant</item>
+        <item quantity="other">%d participants</item>
+    </plurals>
 </resources>

@@ -14,5 +14,12 @@ interface EventRepository {
 
     /** Enregistre un nouvel événement dans Firestore. */
     suspend fun createEvent(event: NewEvent): Result<Unit>
+
+    /** Ajoute ou retire l'utilisateur de la liste des participants de l'événement. */
+    suspend fun setParticipation(
+        eventId: String,
+        userId: String,
+        isParticipating: Boolean
+    ): Result<Unit>
 }
 

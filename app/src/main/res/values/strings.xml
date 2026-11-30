@@ -75,4 +75,11 @@
     <string name="create_event_error_photo_unreadable">This photo cannot be read. Choose another one</string>
     <string name="create_event_error_upload">The photo could not be sent. Try again</string>
     <string name="create_event_error_save">The event could not be saved. Try again</string>
+    <string name="event_detail_participate">I\'m going</string>
+    <string name="event_detail_cancel_participation">Cancel my participation</string>
+    <string name="event_detail_participation_error">Your participation could not be saved. Try again</string>
+    <plurals name="event_detail_participants">
+        <item quantity="one">%d participant</item>
+        <item quantity="other">%d participants</item>
+    </plurals>
 </resources>
