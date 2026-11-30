@@ -22,6 +22,9 @@ class ReminderSyncTest {
     private val eventRepository = FakeEventRepository()
     private val scheduler = FakeReminderScheduler()
 
+    // Date fixée une seule fois par test : deux événements créés à une milliseconde d'écart seraient différents.
+    private val eventDateTimeMillis = System.currentTimeMillis() + TEN_DAYS_MILLIS
+
     private fun TestScope.startSync() {
         ReminderSync(authRepository, userRepository, eventRepository, scheduler, backgroundScope).start()
         runCurrent()
@@ -136,7 +139,7 @@ class ReminderSyncTest {
         title = "Concert",
         description = "",
         category = EventCategory.MUSIC,
-        dateTimeMillis = System.currentTimeMillis() + TEN_DAYS_MILLIS,
+        dateTimeMillis = eventDateTimeMillis,
         address = "1 rue de Paris",
         latitude = 0.0,
         longitude = 0.0,
