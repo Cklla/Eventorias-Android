@@ -36,3 +36,6 @@ google-services.json
 # Claude
 CLAUDE.md
 WORK.md
+
+# Rapports de tests générés (livrable, non versionné)
+reports/
