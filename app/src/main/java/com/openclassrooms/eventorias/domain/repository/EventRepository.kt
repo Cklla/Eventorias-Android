@@ -17,7 +17,7 @@ interface EventRepository {
     /** Relance l'écoute des événements après un échec. */
     fun retry()
 
-    // Enregistre un nouvel événement
+    // Enregistre un nouvel événement dans Firestore.
     suspend fun createEvent(event: NewEvent): Result<Unit>
 }
 
