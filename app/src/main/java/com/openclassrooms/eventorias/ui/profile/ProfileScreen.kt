@@ -54,7 +54,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 
 
 
@@ -69,6 +71,26 @@ fun ProfileRoute(
     val context = LocalContext.current
     var permissionDenied by remember { mutableStateOf(false) }
 
+    // Les notifications peuvent être coupées dans les réglages Android : on relit l'état à chaque retour sur l'écran.
+    var notificationsAllowed by remember {
+        mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled())
+    }
+    LifecycleResumeEffect(Unit) {
+        notificationsAllowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
+        onPauseOrDispose { }
+    }
+
+    // Le switch ne doit pas afficher « activé » si le système bloque les notifications.
+    val shownState = when (val state = uiState) {
+        is ProfileUiState.Success ->
+            if (notificationsAllowed) {
+                state
+            } else {
+                state.copy(profile = state.profile.copy(notificationsEnabled = false))
+            }
+        else -> state
+    }
+
     // Fenêtre système de demande de permission : son résultat arrive ici
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -77,7 +99,7 @@ fun ProfileRoute(
     }
 
     ProfileScreen(
-        uiState = uiState,
+        uiState = shownState,
         actionFailed = actionFailed,
         permissionDenied = permissionDenied,
         onRetry = viewModel::onRetry,
