@@ -3,6 +3,7 @@ package com.openclassrooms.eventorias.ui.eventlist
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -89,14 +90,19 @@ fun EventListItem(
             )
         }
         // L'image illustre le titre déjà lu : elle est décorative.
-        AsyncImage(
-            model = event.imageUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+        // Elle prend la hauteur de la ligne sans jamais l'agrandir.
+        Box(
             modifier = Modifier
                 .fillMaxHeight()
                 .width(120.dp)
-        )
+        ) {
+            AsyncImage(
+                model = event.imageUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize()
+            )
+        }
     }
 }
 
