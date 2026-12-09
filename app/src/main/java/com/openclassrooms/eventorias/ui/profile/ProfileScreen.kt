@@ -296,7 +296,7 @@ private fun NotificationsSwitch(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun ProfileScreenPreview() {
     EventoriasTheme {

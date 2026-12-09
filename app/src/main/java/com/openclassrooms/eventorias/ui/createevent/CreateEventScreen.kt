@@ -64,10 +64,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.openclassrooms.eventorias.R
 import com.openclassrooms.eventorias.domain.model.EventCategory
@@ -183,8 +185,8 @@ fun CreateEventScreen(
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .padding(horizontal = 24.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
                 FormTextField(
                     value = uiState.title,
@@ -205,7 +207,7 @@ fun CreateEventScreen(
                     placeholder = stringResource(R.string.create_event_placeholder_description),
                     isError = CreateEventField.DESCRIPTION in errors,
                     enabled = isEditable,
-                    minLines = 3,
+                    singleLine = false,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -247,6 +249,7 @@ fun CreateEventScreen(
                     )
                 )
                 PhotoSection(
+                    modifier = Modifier.padding(top = 24.dp),
                     photoUri = uiState.photoUri,
                     isError = CreateEventField.PHOTO in errors,
                     enabled = isEditable,
@@ -257,7 +260,7 @@ fun CreateEventScreen(
             ValidateButton(
                 isSaving = uiState.isSaving,
                 onClick = onValidateClick,
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 24.dp)
             )
         }
     }
@@ -296,7 +299,8 @@ private fun CreateEventTopBar(onBackClick: () -> Unit) {
             )
         },
         navigationIcon = {
-            IconButton(onClick = onBackClick) {
+            // Flèche alignée sur la marge de 24 dp du contenu
+            IconButton(onClick = onBackClick, modifier = Modifier.padding(start = 8.dp)) {
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_back),
                     contentDescription = stringResource(R.string.event_detail_back_action)
@@ -322,7 +326,7 @@ private fun FormTextField(
     enabled: Boolean,
     keyboardOptions: KeyboardOptions,
     modifier: Modifier = Modifier,
-    minLines: Int = 1
+    singleLine: Boolean = true
 ) {
     TextField(
         value = value,
@@ -337,8 +341,7 @@ private fun FormTextField(
         } else {
             null
         },
-        minLines = minLines,
-        singleLine = minLines == 1,
+        singleLine = singleLine,
         shape = RoundedCornerShape(4.dp),
         keyboardOptions = keyboardOptions,
         colors = TextFieldDefaults.colors(
@@ -379,7 +382,7 @@ private fun PickerField(
             Text(
                 text = label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.labelSmall
+                style = MaterialTheme.typography.bodySmall
             )
             Text(
                 text = value ?: placeholder,
@@ -442,10 +445,11 @@ private fun PhotoSection(
     isError: Boolean,
     enabled: Boolean,
     onTakePhotoClick: () -> Unit,
-    onPickPhotoClick: () -> Unit
+    onPickPhotoClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -457,15 +461,15 @@ private fun PhotoSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(12.dp))
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             FilledIconButton(
                 onClick = onTakePhotoClick,
                 enabled = enabled,
-                modifier = Modifier.size(56.dp),
-                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.size(52.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = Color.White,
                     contentColor = Color.Black
@@ -479,8 +483,8 @@ private fun PhotoSection(
             FilledIconButton(
                 onClick = onPickPhotoClick,
                 enabled = enabled,
-                modifier = Modifier.size(56.dp),
-                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.size(52.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -516,7 +520,7 @@ private fun ValidateButton(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp),
+            .heightIn(min = 52.dp),
         shape = RoundedCornerShape(4.dp)
     ) {
         if (isSaving) {
@@ -528,7 +532,12 @@ private fun ValidateButton(
                 strokeWidth = 2.dp
             )
         } else {
-            Text(stringResource(R.string.create_event_validate))
+            Text(
+                text = stringResource(R.string.create_event_validate),
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.32.sp
+            )
         }
     }
 }
@@ -617,7 +626,7 @@ private fun formatTimeOrNull(hour: Int?, minute: Int?): String? {
     return DateFormat.getTimeInstance(DateFormat.SHORT).format(calendar.time)
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun CreateEventScreenEmptyPreview() {
     EventoriasTheme {
@@ -625,7 +634,7 @@ private fun CreateEventScreenEmptyPreview() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun CreateEventScreenErrorsPreview() {
     EventoriasTheme {
@@ -633,7 +642,7 @@ private fun CreateEventScreenErrorsPreview() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun CreateEventScreenSavingPreview() {
     EventoriasTheme {

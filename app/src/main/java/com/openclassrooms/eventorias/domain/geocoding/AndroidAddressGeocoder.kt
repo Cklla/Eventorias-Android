@@ -6,7 +6,7 @@ import android.location.Geocoder
 import android.os.Build
 import androidx.annotation.RequiresApi
 import com.openclassrooms.eventorias.domain.geocoding.AddressGeocoder
-import com.openclassrooms.eventorias.domain.model.Coordinates
+import com.openclassrooms.eventorias.domain.model.GeocodedAddress
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import javax.inject.Inject
@@ -15,12 +15,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
-/** Trouve les coordonnées d'une adresse avec le Geocoder d'Android. */
+/** Trouve l'adresse complète et les coordonnées d'une adresse avec le Geocoder d'Android. */
 class AndroidAddressGeocoder @Inject constructor(
     @ApplicationContext private val context: Context
 ) : AddressGeocoder {
 
-    override suspend fun findCoordinates(address: String): Coordinates? {
+    override suspend fun findAddress(address: String): GeocodedAddress? {
         // Certains appareils n'ont aucun service de géocodage
         if (!Geocoder.isPresent()) return null
 
@@ -32,7 +32,12 @@ class AndroidAddressGeocoder @Inject constructor(
         }
 
         val first = results.firstOrNull() ?: return null
-        return Coordinates(latitude = first.latitude, longitude = first.longitude)
+        return GeocodedAddress(
+            // La première ligne contient l'adresse complète, pays compris, sinon on garde la saisie
+            fullAddress = first.getAddressLine(0) ?: address,
+            latitude = first.latitude,
+            longitude = first.longitude
+        )
     }
 
     // Android 13 et plus : on reçoit la réponse dans un listener

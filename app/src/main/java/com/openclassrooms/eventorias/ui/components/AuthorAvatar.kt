@@ -14,6 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.openclassrooms.eventorias.R
@@ -21,13 +22,14 @@ import com.openclassrooms.eventorias.R
 /**
  * Avatar rond d'un utilisateur ; sa première lettre s'affiche s'il n'a pas de photo.
  *
- * [description] est lue par TalkBack ; par défaut : « Organisé par … ».
+ * [description] est lue par TalkBack ; par défaut : « Organisé par … ». [size] est le diamètre de l'avatar.
  */
 @Composable
 fun AuthorAvatar(
     name: String,
     photoUrl: String,
     modifier: Modifier = Modifier,
+    size: Dp = 40.dp,
     description: String = stringResource(R.string.event_author_description, name)
 ) {
     if (photoUrl.isNotBlank()) {
@@ -36,13 +38,13 @@ fun AuthorAvatar(
             contentDescription = description,
             contentScale = ContentScale.Crop,
             modifier = modifier
-                .size(40.dp)
+                .size(size)
                 .clip(CircleShape)
         )
     } else {
         Box(
             modifier = modifier
-                .size(40.dp)
+                .size(size)
                 .background(MaterialTheme.colorScheme.primary, CircleShape)
                 .clearAndSetSemantics { contentDescription = description },
             contentAlignment = Alignment.Center

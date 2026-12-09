@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -29,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -130,7 +132,8 @@ private fun EventDetailTopBar(title: String, onBackClick: () -> Unit) {
             }
         },
         navigationIcon = {
-            IconButton(onClick = onBackClick) {
+            // Flèche alignée sur la marge de 24 dp du contenu
+            IconButton(onClick = onBackClick, modifier = Modifier.padding(start = 8.dp)) {
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_back),
                     contentDescription = stringResource(R.string.event_detail_back_action)
@@ -162,12 +165,13 @@ private fun EventDetailContent(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp)
+            .padding(top = 8.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
         EventImage(event = event)
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(
@@ -177,21 +181,23 @@ private fun EventDetailContent(
                 InfoRow(iconRes = R.drawable.ic_event, text = date)
                 InfoRow(iconRes = R.drawable.ic_schedule, text = time)
             }
-            AuthorAvatar(name = event.authorName, photoUrl = event.authorPhotoUrl)
+            AuthorAvatar(
+                name = event.authorName,
+                photoUrl = event.authorPhotoUrl,
+                size = 60.dp
+            )
         }
         Text(
             text = event.description,
             color = MaterialTheme.colorScheme.onBackground,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            style = MaterialTheme.typography.bodyMedium
         )
         ParticipationRow(
             participantCount = event.participantIds.size,
             isParticipating = isParticipating,
-            onClick = onParticipationClick,
-            modifier = Modifier.padding(16.dp)
+            onClick = onParticipationClick
         )
-        EventLocation(event = event, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        EventLocation(event = event)
     }
 }
 
@@ -238,7 +244,8 @@ private fun EventImage(event: Event) {
         contentScale = ContentScale.Crop,
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(16f / 9f),
+            .aspectRatio(1f)
+            .clip(RoundedCornerShape(12.dp)),
         loading = { ImageBackground() },
         error = {
             ImageBackground {
@@ -282,7 +289,7 @@ private fun InfoRow(iconRes: Int, text: String) {
         Text(
             text = text,
             color = MaterialTheme.colorScheme.onBackground,
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }
@@ -303,7 +310,7 @@ private val previewEvent = Event(
     authorPhotoUrl = ""
 )
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun EventDetailScreenPreview() {
     EventoriasTheme {
@@ -321,7 +328,7 @@ private fun EventDetailScreenPreview() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun EventDetailScreenErrorPreview() {
     EventoriasTheme {

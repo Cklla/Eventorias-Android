@@ -34,8 +34,8 @@ private const val OSM_COPYRIGHT_URL = "https://www.openstreetmap.org/copyright"
 private const val GEOAPIFY_URL = "https://www.geoapify.com/"
 
 // Dimensions de la vignette, en dp.
-private const val MAP_WIDTH = 150
-private const val MAP_HEIGHT = 75
+private const val MAP_WIDTH = 149
+private const val MAP_HEIGHT = 72
 
 // L'image est demandée 2 fois plus grande que son affichage, pour rester nette.
 private const val MAP_IMAGE_SCALE = 2
@@ -46,12 +46,12 @@ fun EventLocation(event: Event, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+            horizontalArrangement = Arrangement.spacedBy(24.dp)
         ) {
             Text(
                 text = event.address,
                 color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f)
             )
             EventMapThumbnail(event = event)
@@ -74,7 +74,7 @@ private fun EventMapThumbnail(event: Event) {
     }
     val thumbnailModifier = Modifier
         .size(width = MAP_WIDTH.dp, height = MAP_HEIGHT.dp)
-        .clip(RoundedCornerShape(8.dp))
+        .clip(RoundedCornerShape(12.dp))
     if (apiKey.isBlank()) {
         MapError(modifier = thumbnailModifier)
     } else {

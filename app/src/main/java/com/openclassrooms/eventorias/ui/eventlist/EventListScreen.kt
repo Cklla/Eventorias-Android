@@ -4,9 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +19,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -116,8 +120,17 @@ fun EventListScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddEventClick,
+                // Rapproche le bouton des bords : 8 dp au lieu des 16 dp laissés par le Scaffold
+                modifier = Modifier.offset(x = 8.dp, y = 8.dp),
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                // Bouton plat, sans ombre
+                elevation = FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp
+                )
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_add),
@@ -165,7 +178,10 @@ private fun EventListTopBar(
         title = {
             Text(
                 text = stringResource(R.string.event_list_title),
-                modifier = Modifier.semantics { heading() }
+                // Aligné sur la marge de 24 dp des cartes
+                modifier = Modifier
+                    .padding(start = 8.dp)
+                    .semantics { heading() }
             )
         },
         actions = {
@@ -196,6 +212,8 @@ private fun EventListTopBar(
                     )
                 }
             }
+            // Icône de tri à 24 dp du bord
+            Spacer(modifier = Modifier.width(8.dp))
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
@@ -306,14 +324,14 @@ private fun SearchField(
         onValueChange = onTextChange,
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 24.dp, vertical = 8.dp)
             .focusRequester(focusRequester),
         placeholder = { Text(stringResource(R.string.event_list_search_placeholder)) },
         leadingIcon = {
             Icon(painter = painterResource(R.drawable.ic_search), contentDescription = null)
         },
         singleLine = true,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(12.dp),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { keyboardController?.hide() }),
         colors = TextFieldDefaults.colors(
@@ -332,8 +350,8 @@ private fun EventList(
     LazyColumn(
         modifier = modifier,
         // Le bas laisse la place au bouton flottant (56 dp + marges).
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 88.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 88.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(items = events, key = { it.id }) { event ->
             EventListItem(event = event, onClick = { onEventClick(event.id) })
@@ -378,7 +396,7 @@ private fun previewEvent(id: String, title: String, category: EventCategory, dat
     authorPhotoUrl = ""
 )
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun EventListScreenSuccessPreview() {
     EventoriasTheme {
@@ -399,7 +417,7 @@ private fun EventListScreenSuccessPreview() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun EventListScreenEmptyPreview() {
     EventoriasTheme {
@@ -420,7 +438,7 @@ private fun EventListScreenEmptyPreview() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun EventListScreenErrorPreview() {
     EventoriasTheme {

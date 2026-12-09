@@ -88,7 +88,7 @@ class CreateEventViewModel @Inject constructor(
 
         val user = authRepository.currentUser.first() ?: return showError(CreateEventError.SAVE_FAILED)
 
-        val coordinates = addressGeocoder.findCoordinates(form.address.trim())
+        val geocodedAddress = addressGeocoder.findAddress(form.address.trim())
             ?: return showError(CreateEventError.ADDRESS_NOT_FOUND)
 
         var imageUrl = uploadedPhoto?.takeIf { it.uri == photoUri }?.url
@@ -105,9 +105,9 @@ class CreateEventViewModel @Inject constructor(
             description = form.description.trim(),
             category = category,
             dateTimeMillis = combineDateAndTime(dateMillis, hour, minute),
-            address = form.address.trim(),
-            latitude = coordinates.latitude,
-            longitude = coordinates.longitude,
+            address = geocodedAddress.fullAddress.take(MAX_ADDRESS_LENGTH),
+            latitude = geocodedAddress.latitude,
+            longitude = geocodedAddress.longitude,
             imageUrl = imageUrl,
             authorId = user.uid,
             authorName = (user.displayName?.takeIf { it.isNotBlank() } ?: user.email.orEmpty())

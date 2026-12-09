@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="23dp"
+    android:height="18dp"
+    android:viewportWidth="23"
+    android:viewportHeight="18">
+    <!-- Enveloppe du bouton de connexion par e-mail -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20.7104 0H2.30115C1.03552 0 0 1.0125 0 2.25V15.75C0 16.9875 1.02401 18 2.28964 18H20.6988C21.9645 18 23 16.9875 23 15.75V2.25C23 1.0125 21.9645 0 20.6988 0H20.7104ZM20.7104 4.5L11.5058 10.125L2.30115 4.5V2.25L11.5058 7.875L20.7104 2.25V4.5Z" />
+</vector>

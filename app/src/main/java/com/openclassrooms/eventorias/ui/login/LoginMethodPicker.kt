@@ -2,7 +2,11 @@ package com.openclassrooms.eventorias.ui.login
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,8 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -20,11 +26,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,7 +40,7 @@ import com.openclassrooms.eventorias.ui.theme.EventoriasTheme
 import com.firebase.ui.auth.R as FirebaseUiR
 
 private val GoogleButtonBackground = Color.White
-private val GoogleButtonContent = Color(0xFF1F1F1F)
+private val GoogleButtonContent = Color(0xFF49454F)
 
 /**
  * Écran de choix de la méthode de connexion : logo, titre et boutons Google et e-mail.
@@ -47,66 +54,86 @@ fun LoginMethodPicker(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 40.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .padding(horizontal = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Bloc placé au tiers supérieur de l'écran plutôt qu'au centre
+        Spacer(modifier = Modifier.weight(1f))
         Icon(
             painter = painterResource(R.drawable.ic_eventorias_logo),
             contentDescription = null,
-            modifier = Modifier.size(64.dp),
             tint = MaterialTheme.colorScheme.onBackground
         )
-        Spacer(modifier = Modifier.height(24.dp))
-        Text(
-            text = stringResource(R.string.app_name).uppercase(),
-            color = MaterialTheme.colorScheme.onBackground,
-            style = MaterialTheme.typography.headlineSmall.copy(
-                fontFamily = FontFamily.Serif,
-                letterSpacing = 4.sp
-            ),
+        Spacer(modifier = Modifier.height(32.dp))
+        Icon(
+            painter = painterResource(R.drawable.ic_eventorias_wordmark),
+            contentDescription = stringResource(R.string.app_name),
+            tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.semantics { heading() }
         )
-        Spacer(modifier = Modifier.height(72.dp))
-        Button(
-            onClick = onGoogleClick,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp),
-            shape = RoundedCornerShape(4.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = GoogleButtonBackground,
-                contentColor = GoogleButtonContent
-            )
+        Spacer(modifier = Modifier.height(64.dp))
+        // Les deux boutons prennent la largeur du plus long libellé, 242 dp au minimum
+        Column(
+            modifier = Modifier.width(IntrinsicSize.Max),
+            verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            Image(
-                painter = painterResource(FirebaseUiR.drawable.fui_ic_googleg_color_24dp),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp)
+            LoginButton(
+                text = stringResource(R.string.login_sign_in_google),
+                icon = painterResource(FirebaseUiR.drawable.fui_ic_googleg_color_24dp),
+                onClick = onGoogleClick,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = GoogleButtonBackground,
+                    contentColor = GoogleButtonContent
+                )
             )
-            Spacer(modifier = Modifier.width(12.dp))
-            Text(text = stringResource(R.string.login_sign_in_google))
+            LoginButton(
+                text = stringResource(R.string.login_sign_in_email),
+                icon = painterResource(R.drawable.ic_mail),
+                onClick = onEmailClick,
+                colors = ButtonDefaults.buttonColors()
+            )
         }
-        Spacer(modifier = Modifier.height(16.dp))
-        Button(
-            onClick = onEmailClick,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp),
-            shape = RoundedCornerShape(4.dp)
+        Spacer(modifier = Modifier.weight(3f))
+    }
+}
+
+// Bouton de connexion : icône à gauche, libellé aligné à gauche après elle.
+@Composable
+private fun LoginButton(
+    text: String,
+    icon: Painter,
+    onClick: () -> Unit,
+    colors: ButtonColors
+) {
+    Button(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .widthIn(min = 242.dp)
+            .height(52.dp),
+        shape = RoundedCornerShape(4.dp),
+        colors = colors,
+        contentPadding = PaddingValues(horizontal = 16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(FirebaseUiR.drawable.fui_ic_mail_white_24dp),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp)
+            Box(modifier = Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+                Image(painter = icon, contentDescription = null)
+            }
+            Spacer(modifier = Modifier.width(24.dp))
+            Text(
+                text = text,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.32.sp
             )
-            Spacer(modifier = Modifier.width(12.dp))
-            Text(text = stringResource(R.string.login_sign_in_email))
         }
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun LoginMethodPickerPreview() {
     EventoriasTheme {

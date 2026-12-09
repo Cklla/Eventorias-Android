@@ -1,8 +1,8 @@
 package com.openclassrooms.eventorias.ui.createevent
 
 import com.openclassrooms.eventorias.domain.model.AuthUser
-import com.openclassrooms.eventorias.domain.model.Coordinates
 import com.openclassrooms.eventorias.domain.model.EventCategory
+import com.openclassrooms.eventorias.domain.model.GeocodedAddress
 import com.openclassrooms.eventorias.testutil.FakeAddressGeocoder
 import com.openclassrooms.eventorias.testutil.FakeAuthRepository
 import com.openclassrooms.eventorias.testutil.FakeEventRepository
@@ -83,9 +83,13 @@ class CreateEventViewModelTest {
     }
 
     @Test
-    fun `creates the event with the geocoded address and the uploaded photo`() {
+    fun `creates the event with the full geocoded address and the uploaded photo`() {
         fillForm()
-        geocoder.result = Coordinates(latitude = 45.76, longitude = 4.83)
+        geocoder.result = GeocodedAddress(
+            fullAddress = "12 Rue de la République, 69002 Lyon, France",
+            latitude = 45.76,
+            longitude = 4.83
+        )
         uploader.result = "https://images.example.com/jazz.jpg"
 
         viewModel.onValidateClick()
@@ -100,7 +104,8 @@ class CreateEventViewModelTest {
         assertEquals("Une soirée jazz.", event.description)
         assertEquals(EventCategory.MUSIC, event.category)
         assertEquals(combineDateAndTime(DATE_MILLIS, 20, 30), event.dateTimeMillis)
-        assertEquals("12 rue de la République, Lyon", event.address)
+        assertEquals("12 rue de la République, Lyon", geocoder.lastAddress)
+        assertEquals("12 Rue de la République, 69002 Lyon, France", event.address)
         assertEquals(45.76, event.latitude, 0.0)
         assertEquals(4.83, event.longitude, 0.0)
         assertEquals("https://images.example.com/jazz.jpg", event.imageUrl)

@@ -56,7 +56,7 @@ fun EventListItem(
             .heightIn(min = 80.dp)
             // Hauteur de la ligne la plus haute : l'élément grandit avec la taille de police
             .height(IntrinsicSize.Min)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             .clickable(
                 onClickLabel = stringResource(R.string.event_list_item_click_label),
@@ -68,25 +68,25 @@ fun EventListItem(
         AuthorAvatar(
             name = event.authorName,
             photoUrl = event.authorPhotoUrl,
-            modifier = Modifier.padding(start = 12.dp)
+            modifier = Modifier.padding(start = 16.dp)
         )
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 12.dp),
-            verticalArrangement = Arrangement.Center
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
         ) {
             Text(
                 text = event.title,
                 color = MaterialTheme.colorScheme.onSurface,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = date,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.bodyMedium
             )
         }
         // L'image illustre le titre déjà lu : elle est décorative.
@@ -94,7 +94,8 @@ fun EventListItem(
         Box(
             modifier = Modifier
                 .fillMaxHeight()
-                .width(120.dp)
+                .width(136.dp)
+                .clip(RoundedCornerShape(12.dp))
         ) {
             AsyncImage(
                 model = event.imageUrl,
@@ -106,7 +107,7 @@ fun EventListItem(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF222125)
+@Preview(showBackground = true, backgroundColor = 0xFF1D1B20)
 @Composable
 private fun EventListItemPreview() {
     EventoriasTheme {
