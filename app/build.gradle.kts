@@ -7,6 +7,14 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.google.services)
+    jacoco
+}
+
+// Version de JaCoCo, partagée entre la mesure (AGP) et la génération du rapport
+val jacocoToolVersion = "0.8.16"
+
+jacoco {
+    toolVersion = jacocoToolVersion
 }
 
 // Clés API lues dans local.properties
@@ -87,7 +95,16 @@ android {
         }
     }
 
+    // Version de JaCoCo utilisée pour mesurer la couverture des tests
+    testCoverage {
+        jacocoVersion = jacocoToolVersion
+    }
+
     buildTypes {
+        debug {
+            // Mesure la couverture des tests unitaires (variante debug)
+            enableUnitTestCoverage = true
+        }
         release {
             optimization {
                 enable = true
@@ -153,4 +170,44 @@ dependencies {
     kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+
+// Classes générées qui n'ont pas de sens dans le calcul de la couverture
+val coverageExclusions = listOf(
+    "**/R.class",
+    "**/R$*.class",
+    "**/BuildConfig.*",
+    "**/Manifest*.*",
+    "**/*_Factory*.*",
+    "**/*_MembersInjector*.*",
+    "**/*_HiltModules*.*",
+    "**/Hilt_*.*",
+    "**/*_GeneratedInjector*.*",
+    "**/dagger/**",
+    "**/hilt_aggregated_deps/**",
+    "**/*ComposableSingletons*.*"
+)
+
+// Rapport de couverture des tests unitaires de la variante debug (XML pour Sonar, HTML pour la lecture)
+tasks.register<JacocoReport>("jacocoTestReport") {
+    group = "verification"
+    description = "Génère le rapport de couverture JaCoCo des tests unitaires (debug)."
+    dependsOn("testDebugUnitTest")
+
+    val buildDir = layout.buildDirectory
+    classDirectories.setFrom(
+        files(
+            buildDir.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"),
+            buildDir.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")
+        ).asFileTree.matching { exclude(coverageExclusions) }
+    )
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(
+        buildDir.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec")
+    )
+
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }
