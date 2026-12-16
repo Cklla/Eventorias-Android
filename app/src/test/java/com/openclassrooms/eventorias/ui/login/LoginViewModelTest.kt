@@ -21,7 +21,7 @@ class LoginViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val authRepository = FakeAuthRepository()
-    private val viewModel = LoginViewModel(authRepository)
+    private val viewModel by lazy { LoginViewModel(authRepository) }
 
     @Test
     fun `already signed in user goes straight to SignedIn`() = runTest {
