@@ -104,6 +104,8 @@ android {
         debug {
             // Mesure la couverture des tests unitaires (variante debug)
             enableUnitTestCoverage = true
+            // Mesure la couverture des tests d'interface (émulateur ou appareil)
+            enableAndroidTestCoverage = true
         }
         release {
             optimization {
@@ -181,6 +183,8 @@ val coverageExclusions = listOf(
     "**/*_Factory*.*",
     "**/*_MembersInjector*.*",
     "**/*_HiltModules*.*",
+    "**/Dagger*.*",
+    "**/*_HiltComponents*.*",
     "**/Hilt_*.*",
     "**/*_GeneratedInjector*.*",
     "**/dagger/**",
@@ -195,15 +199,20 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     dependsOn("testDebugUnitTest")
 
     val buildDir = layout.buildDirectory
+    // Classes finales de l'app (après la transformation Hilt), celles qui s'exécutent réellement
     classDirectories.setFrom(
-        files(
-            buildDir.dir("intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"),
-            buildDir.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")
-        ).asFileTree.matching { exclude(coverageExclusions) }
+        files(buildDir.dir("intermediates/classes/debug/transformDebugClassesWithAsm/dirs"))
+            .asFileTree.matching { exclude(coverageExclusions) }
     )
     sourceDirectories.setFrom(files("src/main/java"))
+    // Couverture des tests unitaires + des tests d'interface (ignorée si ces derniers n'ont pas tourné)
     executionData.setFrom(
-        buildDir.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec")
+        files(
+            buildDir.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec"),
+            fileTree(buildDir.dir("outputs/code_coverage/debugAndroidTest/connected")) {
+                include("**/*.ec")
+            }
+        )
     )
 
     reports {
