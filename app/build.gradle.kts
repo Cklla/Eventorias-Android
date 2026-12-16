@@ -26,6 +26,10 @@ val localProperties = Properties().apply {
     }
 }
 
+// Version de l'application : propriétés -PversionName et -PversionCode (passées par la livraison), sinon valeurs par défaut
+val appVersionName = (findProperty("versionName") as String?) ?: "1.0"
+val appVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+
 // Informations de signature : keystore.properties en local, variables d'environnement en CI
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
@@ -61,8 +65,8 @@ android {
         applicationId = "com.openclassrooms.eventorias"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
 
         testInstrumentationRunner = "com.openclassrooms.eventorias.HiltTestRunner"
 
