@@ -1,8 +1,8 @@
 # Eventorias
 
-Application Android pour **créer, organiser et partager des événements**. Elle se connecte par e-mail ou par compte Google, affiche la liste des événements en temps réel, permet de rejoindre un événement et envoie des rappels avant sa date.
+Application Android pour créer, organiser et partager des événements. On s'y connecte par e-mail ou avec un compte Google, la liste des événements se met à jour en temps réel, et l'application envoie un rappel la veille des événements auxquels on participe.
 
-Projet réalisé dans le cadre de la formation OpenClassrooms *Développeur d'application Android* (projet 15).
+J'ai réalisé ce projet dans le cadre de la formation OpenClassrooms *Développeur d'application Android* (projet 15).
 
 <p align="center">
   <img src="docs/screenshots/login.png" alt="Écran de connexion" width="19%" />
@@ -20,7 +20,7 @@ Projet réalisé dans le cadre de la formation OpenClassrooms *Développeur d'ap
 - **Création d'un événement** : titre, description, date, heure, catégorie, adresse (géocodée), photo prise avec l'appareil ou choisie dans la galerie.
 - **Profil** : nom, e-mail, avatar, activation des notifications et déconnexion.
 - **Notifications** : messages Firebase Cloud Messaging et rappel local la veille d'un événement auquel on participe (WorkManager).
-- États de **chargement** et d'**erreur** sur chaque écran, avec bouton « Réessayer ».
+- États de chargement et d'erreur sur chaque écran, avec un bouton « Réessayer ».
 - Thème sombre, application disponible en anglais et en français.
 
 ## Architecture
@@ -38,8 +38,8 @@ di/            Modules Hilt
 Choix principaux :
 
 - **Un seul listener Firestore partagé** (`shareIn` avec `WhileSubscribed`) : changer d'onglet ne déclenche aucun nouvel appel réseau. La recherche et le tri se font en mémoire.
-- Les repositories sont des **interfaces** injectées par Hilt, ce qui permet de les remplacer par de faux repositories dans les tests.
-- Les photos sont **redimensionnées (1280 px) et compressées** avant l'envoi.
+- **Repositories derrière des interfaces** injectées par Hilt, que les tests remplacent par de faux repositories.
+- **Photos redimensionnées (1280 px) et compressées** avant l'envoi.
 
 ## Technologies
 
@@ -57,12 +57,12 @@ Choix principaux :
 
 ## Services externes
 
-Le projet fonctionne entièrement sur le **plan gratuit Firebase (Spark)**, ce qui impose deux choix :
+Le projet reste sur le plan gratuit de Firebase (Spark), ce qui m'a imposé deux contournements :
 
-- **Photos des événements** : Cloud Storage n'est plus disponible sur le plan Spark. Les photos sont envoyées vers **Cloudinary** (preset d'envoi non signé) et seule leur URL est stockée dans Firestore. L'envoi est derrière l'interface `ImageUploader` : passer à Firebase Storage ne demande de changer qu'une classe.
-- **Notifications** : sans Cloud Functions, les rappels sont programmés **localement avec WorkManager**, et les annonces sont envoyées depuis la console Firebase vers le sujet `events`.
+- **Photos des événements** : Cloud Storage n'est plus disponible sur le plan Spark. Les photos partent vers Cloudinary (preset d'envoi non signé) et Firestore ne stocke que leur URL. L'envoi passe par l'interface `ImageUploader` : pour revenir à Firebase Storage, il suffit de changer une classe.
+- **Notifications** : sans Cloud Functions, les rappels sont programmés localement avec WorkManager, et les annonces partent de la console Firebase vers le sujet `events`.
 
-La **carte statique** de la page de détail vient de l'API Geoapify (données OpenStreetMap).
+La carte statique de la page de détail vient de l'API Geoapify (données OpenStreetMap).
 
 ## Installation
 
@@ -102,11 +102,11 @@ Rapports HTML générés dans `app/build/reports/tests/testDebugUnitTest/index.h
 ./gradlew assembleRelease
 ```
 
-Le build release est **minifié et obfusqué par R8** (le fichier `mapping.txt`, dans `app/build/outputs/mapping/release/`, permet de décoder une trace d'erreur). L'APK produit n'est pas signé : il faut configurer une clé de signature pour le distribuer.
+Le build release est minifié et obfusqué par R8. Le fichier `mapping.txt` (dans `app/build/outputs/mapping/release/`) permet de décoder une trace d'erreur. L'APK n'est pas signé : il faut configurer une clé de signature pour le distribuer.
 
 ## Accessibilité
 
-- Description pertinente sur les images et icônes informatives, éléments de liste regroupés pour TalkBack, rôles et états exposés, titres marqués.
+- Description sur les images et icônes qui portent une information, éléments de liste regroupés pour TalkBack, rôles et états exposés, titres marqués comme tels.
 - Zones tactiles d'au moins 48 dp, tailles de texte en `sp` (l'interface suit la taille de police du système, y compris à 200 %).
 - Texte avec un contraste d'au moins 4,5:1 sur le thème sombre.
 - États de chargement et d'erreur annoncés aux lecteurs d'écran.
