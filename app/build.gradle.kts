@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.google.services)
+    alias(libs.plugins.sonarqube)
     jacoco
 }
 
@@ -218,5 +219,18 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     reports {
         xml.required = true
         html.required = true
+    }
+}
+
+// Analyse SonarQube Cloud. Le jeton est lu dans la variable d'environnement SONAR_TOKEN.
+sonar {
+    properties {
+        property("sonar.organization", "cklla")
+        property("sonar.projectKey", "Cklla_Eventorias-Android")
+        // Rapport XML produit par la tâche jacocoTestReport (chemin relatif au dossier app)
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            "build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml"
+        )
     }
 }
